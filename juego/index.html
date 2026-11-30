@@ -108,6 +108,22 @@
   @media (max-width: 1000px), (max-aspect-ratio: 3/2) { #mapa .botonP .txt { display:none; } #mapa .botonP { font-size:clamp(22px, 3.4vw, 30px); padding:.3em .7em; } }
   body.enPar #bocadillo { top:auto; bottom:max(8px, env(safe-area-inset-bottom)); width:auto; max-width:90vw; padding:6px 18px; font-size:clamp(14px, 2vw, 20px); }
   body.enPar #bocadillo i { display:none; }
+  /* minijuego del frasco en móvil: un botón en cada lado */
+  body.enAtrapa #mandos .grupo { display:contents; }
+  /* álbum y personajes: que quepan en el móvil y que siempre se pueda volver */
+  #album { overflow:auto; justify-content:flex-start; padding-top:max(14px, env(safe-area-inset-top)); padding-bottom:24px; }
+  .cerrarArriba { position:fixed; top:max(10px, env(safe-area-inset-top)); left:max(10px, env(safe-area-inset-left)); z-index:8; font:inherit; font-weight:700; font-size:clamp(16px, 2.4vw, 22px); color:#2B1B5E; background:#FFC93C; border:0; border-radius:999px; padding:.45em 1em; box-shadow:0 5px 0 #B9861A; cursor:pointer; }
+  #album .rejilla { grid-template-columns:repeat(3, minmax(80px, 190px)); }
+  @media (max-height: 520px) {
+    #album { gap:8px; }
+    #album h2 { font-size:24px; margin-top:4px; }
+    #album .ayuda { font-size:13px !important; }
+    #album .rejilla { grid-template-columns:repeat(5, minmax(70px, 130px)); gap:8px; }
+    #album .peg { padding:6px; border-radius:16px; font-size:12px; }
+    #album .peg img { height:min(15vh, 70px); }
+    #pjs .tarj img { height:min(22vh, 100px); }
+    #pjs h2 { font-size:22px; }
+  }
   #mapa .nodo .emoN { font-size:clamp(11px, 1.5vw, 16px); font-weight:700; color:#fff; letter-spacing:0; background:rgba(255,126,200,.9); padding:0 7px; border-radius:999px; vertical-align:middle; }
   @media (max-height: 520px) {
     #mapa .nodo { gap:1px; }
@@ -126,6 +142,33 @@
   #minis .tarj .rec { color:#C2187A; font-weight:700; font-size:clamp(12px, 1.6vw, 16px); min-height:1.2em; }
   #minis .tarj.no { background:rgba(255,255,255,.82); cursor:default; }
   #minis .tarj.no img { filter:saturate(.75) brightness(.85) opacity(.8); }
+  #adivina { background:radial-gradient(ellipse at 50% 30%, #4B2E9E 0%, #22145A 60%, #120B30 100%); gap:clamp(8px, 2vh, 18px); z-index:5; justify-content:flex-start; padding-top:max(12px, env(safe-area-inset-top)); }
+  #adivina .cabP { display:flex; align-items:center; gap:14px; font-size:clamp(20px, 3.4vw, 34px); font-weight:700; }
+  #adivina .cabP span { font-size:.7em; background:rgba(255,255,255,.15); padding:4px 14px; border-radius:999px; }
+  #adivina .botonP { font:inherit; font-weight:700; font-size:clamp(16px, 2.4vw, 24px); color:#2B1B5E; background:#fff; border:0; border-radius:999px; padding:.3em .8em; box-shadow:0 5px 0 rgba(0,0,0,.25); cursor:pointer; }
+  #situacion { background:#FFFDF6; color:#2B1B5E; border-radius:26px; padding:clamp(10px, 2.4vh, 22px) clamp(16px, 3vw, 34px); max-width:min(860px, 92vw); display:flex; align-items:center; gap:18px; box-shadow:0 8px 0 rgba(0,0,0,.25); }
+  #situacion .emoji { font-size:clamp(40px, 9vh, 80px); }
+  #situacion p { margin:0; font-size:clamp(18px, min(3vw, 5vh), 32px); font-weight:700; line-height:1.2; text-align:left; }
+  #situacion small { display:block; color:#6A4FB3; font-size:.6em; margin-top:4px; }
+  #opciones { display:flex; gap:clamp(10px, 2vw, 24px); flex-wrap:wrap; justify-content:center; }
+  .opcion { width:min(25vw, 30vh, 200px); background:#FFFDF6; border:5px solid transparent; border-radius:24px; padding:8px; display:flex; flex-direction:column; align-items:center; cursor:pointer; font:inherit; font-weight:700; color:#2B1B5E; font-size:clamp(15px, min(2.2vw, 4vh), 22px); box-shadow:0 6px 0 rgba(0,0,0,.3); transition:transform .15s; }
+  .opcion img { width:80%; }
+  .opcion.bien { border-color:#7CFF4F; transform:scale(1.08); }
+  .opcion.mal { animation:tiembla .4s; opacity:.55; }
+  @keyframes tiembla { 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } }
+  #minis { overflow:auto; justify-content:flex-start; padding-top:max(16px, env(safe-area-inset-top)); padding-bottom:20px; }
+  @media (max-height: 520px) {
+    #minis { gap:8px; }
+    #minis h2 { font-size:24px; }
+    #minis .fila { flex-wrap:nowrap; gap:8px; }
+    #minis .tarj { width:min(23vw, 190px); padding:8px; border-radius:18px; }
+    #minis .tarj img { height:min(22vh, 90px); }
+    #minis .tarj b { font-size:15px; }
+    #minis .tarj small { font-size:11px; }
+    #minis .tarj .rec { font-size:11px; }
+    #minis .tarj.no::after { font-size:44px; top:calc(10px + min(22vh, 90px) * .72); }
+    #minis .boton { font-size:18px; }
+  }
   #minis .tarj.no::after { content:'🔒'; position:absolute; left:72%; top:calc(18px + clamp(80px, 22vh, 170px) * .72); transform:translate(-50%,-50%); font-size:clamp(54px, 9vh, 92px); filter:drop-shadow(0 4px 4px rgba(0,0,0,.45)); pointer-events:none; animation:candado 1.6s ease-in-out infinite; }
   #parejas { justify-content:flex-start; padding-top:max(10px, env(safe-area-inset-top)); }
   #parejas .cabP { display:flex; align-items:center; gap:14px; font-size:clamp(20px, 3.4vw, 34px); font-weight:700; }
@@ -176,6 +219,7 @@
   <div id="nodos"></div>
 </div>
 <div id="album" class="capa oculto">
+  <button class="cerrarArriba" id="bCerrarAlbum2">◀ Mapa</button>
   <h2>📒 Mis pegatinas secretas</h2>
   <div class="ayuda" style="margin:0">Hay una escondida en cada sitio de Valdeluz. ¡Búscalas bien!</div>
   <div class="rejilla" id="rejilla"></div>
@@ -183,6 +227,7 @@
   <button class="boton" id="bCerrarAlbum">◀ Volver al mapa</button>
 </div>
 <div id="pjs" class="capa oculto">
+  <button class="cerrarArriba" id="bCerrarPjs2">◀ Mapa</button>
   <h2>👫 ¿Con quién quieres jugar?</h2>
   <div class="fila" id="filaPjs"></div>
   <h2 id="tituloTrajes">👕 Trajes de Nico</h2>
@@ -190,6 +235,7 @@
   <button class="boton" id="bCerrarPjs">◀ Volver al mapa</button>
 </div>
 <div id="minis" class="capa oculto">
+  <button class="cerrarArriba" id="bCerrarMinis2">◀ Mapa</button>
   <h2>🎮 Minijuegos del frasco</h2>
   <div class="fila" id="filaMinis"></div>
   <button class="boton" id="bCerrarMinis">◀ Volver al mapa</button>
@@ -197,6 +243,11 @@
 <div id="parejas" class="capa oculto">
   <div class="cabP"><b>🃏 Parejas de emociones</b><span id="parInt">Intentos: 0</span><button class="botonP" id="bSalirPar" title="Mapa">🗺️</button></div>
   <div id="rejPar"></div>
+</div>
+<div id="adivina" class="capa oculto">
+  <div class="cabP"><b>🎭 ¿Cómo se siente?</b><span id="adiNum">1 / 8</span><button class="botonP" id="bSalirAdi" title="Mapa">🗺️</button></div>
+  <div id="situacion"><span class="emoji" id="sitEmoji"></span><p><span id="sitTxt"></span><small>¿Cómo se siente?</small></p></div>
+  <div id="opciones"></div>
 </div>
 <div id="finMini" class="capa oculto"><div class="caja2"><h2 id="fmTit"></h2><p id="fmTxt"></p><div class="fila"><button class="boton" id="bOtraMini">↻ Otra vez</button><button class="boton gris" id="bMiniMapa">🗺️ Mapa</button></div></div></div>
 <div id="aviso" class="oculto"></div>
@@ -345,6 +396,9 @@ const VOZ = {
   mini2: ['narradora', 'Da la vuelta a las cartas y busca las parejas de emociones.'],
   minifin: ['narradora', '¡Genial! ¡Qué bien lo has hecho!'],
   pareja: ['sombri', '¡Bien! ¡Otra pareja!'],
+  mini3: ['narradora', '¿Cómo se siente? Mira lo que le pasa, y elige la carita de su emoción.'],
+  mini4: ['narradora', 'Respira con Sombri. Mantén pulsado para llenar el globo despacito, y suelta para vaciarlo.'],
+  resp_bien: ['narradora', '¡Muy bien! Sombri está tranquilo y brilla como el oro.'],
   n7: ['narradora', 'La feria de la ilusión.'], n8: ['narradora', 'La tormenta de los nervios.'], n9: ['narradora', 'La noche de las estrellas.'],
   bien7: ['narradora', '¡Muy bien! Ahora puedes disfrutar con calma.'],
   bien8: ['narradora', '¡Muy bien! Los nervios ya se van.'],
@@ -665,8 +719,8 @@ $('bOtraVez').onclick = () => { $('final').classList.add('oculto'); mostrarMapa(
 function estrellasDe(i) { const e = G.est[i] || 0; return '★'.repeat(e) + '☆'.repeat(3 - e); }
 const POS = [[150, 560], [340, 430], [560, 540], [760, 380], [970, 500], [1150, 320], [960, 172], [690, 160], [420, 172]];
 function mostrarMapa() {
-  J.estado = 'mapa'; N = null; M = null; $('bSalto').style.display = ''; document.body.classList.remove('enPar');
-  ['hud', 'mandos', 'panel', 'cartel', 'final', 'album', 'pjs', 'minis', 'parejas', 'finMini'].forEach(id => $(id).classList.add('oculto'));
+  J.estado = 'mapa'; N = null; M = null; $('bSalto').style.display = ''; document.body.classList.remove('enPar', 'enAtrapa');
+  ['hud', 'mandos', 'panel', 'cartel', 'final', 'album', 'pjs', 'minis', 'parejas', 'finMini', 'adivina'].forEach(id => $(id).classList.add('oculto'));
   $('mapa').classList.remove('oculto');
   $('caraPj').src = urlSVG(SPR[pref() + '_feliz']);
   if (!$('mapaSvg').innerHTML) $('mapaSvg').innerHTML = DIBUJO_MAPA;
@@ -701,7 +755,7 @@ $('bAlbum').onclick = () => {
   $('albumEmo').textContent = '💗 Emocionitos calmados: ' + nEmos() + ' de ' + TOTAL_EMOS;
   $('album').classList.remove('oculto');
 };
-$('bCerrarAlbum').onclick = () => $('album').classList.add('oculto');
+$('bCerrarAlbum').onclick = $('bCerrarAlbum2').onclick = () => $('album').classList.add('oculto');
 function pintarPjs() {
   $('filaPjs').innerHTML = PJS.map(p => {
     const ok = p.ok(), img = p.id === 'nico' ? (G.traje || 'nico') + '_feliz' : p.id + '_feliz';
@@ -717,7 +771,7 @@ function pintarPjs() {
   document.querySelectorAll('#filaTrajes .tarj').forEach(b => b.onclick = () => { const tr = TRAJES_NICO.find(x => x.id === b.dataset.tr); if (nPegatinas() < tr.req) { avisar('🔒 Necesitas ' + tr.req + ' pegatinas secretas'); return; } G.traje = tr.id; guardar(); sfx('luz'); pintarPjs(); });
 }
 $('bPjs').onclick = () => { pintarPjs(); $('pjs').classList.remove('oculto'); };
-$('bCerrarPjs').onclick = () => { $('pjs').classList.add('oculto'); mostrarMapa(); };
+$('bCerrarPjs').onclick = $('bCerrarPjs2').onclick = () => { $('pjs').classList.add('oculto'); mostrarMapa(); };
 $('bSonidoMapa').onclick = () => { $('sonido').click(); $('bSonidoMapa').textContent = sonidoOn ? '🔊' : '🔇'; };
 $('bMapa').onclick = () => { if (vozActual) vozActual.pause(); $('bocadillo').classList.add('oculto'); mostrarMapa(); };
 
@@ -1341,20 +1395,22 @@ function finalJuego() {
 let M = null, IMG_MINI = null, IMG_EMO = null;
 const MINIS = [
   { id: 'atrapa', nom: 'Atrapa las luces', txt: 'Mueve el frasco y atrapa las estrellitas', ok: () => nTerminados() >= 1, req: '🔒 Termina 1 nivel', rec: () => G.rec.atrapa ? '🏆 Récord: ' + G.rec.atrapa + ' ⭐' : '' },
+  { id: 'adivina', nom: '¿Cómo se siente?', txt: 'Adivina la emoción de cada situación', ok: () => nTerminados() >= 3, req: '🔒 Termina 3 niveles', rec: () => G.rec.adivina ? '🏆 Récord: ' + G.rec.adivina + ' / 8' : '' },
+  { id: 'respira', nom: 'Respira con Sombri', txt: 'Llena el globo despacito y calma a Sombri', ok: () => nTerminados() >= 4, req: '🔒 Termina 4 niveles', rec: () => G.rec.respira ? '✨ Lo has hecho ' + G.rec.respira + (G.rec.respira > 1 ? ' veces' : ' vez') : '' },
   { id: 'parejas', nom: 'Parejas de emociones', txt: 'Busca las parejas de emocionitos', ok: () => nTerminados() >= 2, req: '🔒 Termina 2 niveles', rec: () => G.rec.parejas ? '🏆 Récord: ' + G.rec.parejas + ' intentos' : '' },
 ];
 function pintarMinis() {
-  if (!IMG_MINI) IMG_MINI = { atrapa: imgFrasco(), parejas: imgEmo('alegría') };
+  if (!IMG_MINI) IMG_MINI = { atrapa: imgFrasco(), parejas: imgEmo('alegría'), adivina: imgEmo('ilusión'), respira: urlSVG(SPR.sombri_feliz) };
   $('filaMinis').innerHTML = MINIS.map(m => { const ok = m.ok(); return `<button class="tarj ${ok ? '' : 'no'}" data-m="${m.id}"><img src="${IMG_MINI[m.id]}" alt=""><b>${m.nom}</b><small>${ok ? m.txt : m.req}</small><span class="rec">${ok ? m.rec() : ''}</span></button>`; }).join('');
   document.querySelectorAll('#filaMinis .tarj').forEach(b => b.onclick = () => { const m = MINIS.find(x => x.id === b.dataset.m); if (!m.ok()) { avisar(m.req); return; } empezarMini(m.id); });
 }
 $('bMinis').onclick = () => { pintarMinis(); $('minis').classList.remove('oculto'); decir('minis'); };
-$('bCerrarMinis').onclick = () => $('minis').classList.add('oculto');
+$('bCerrarMinis').onclick = $('bCerrarMinis2').onclick = () => $('minis').classList.add('oculto');
 $('bSalirPar').onclick = () => { if (vozActual) vozActual.pause(); $('bocadillo').classList.add('oculto'); mostrarMapa(); };
 $('bMiniMapa').onclick = () => mostrarMapa();
 function empezarMini(id) {
-  ['mapa', 'minis', 'finMini', 'parejas'].forEach(k => $(k).classList.add('oculto')); document.body.classList.remove('enPar');
-  if (id === 'atrapa') empezarAtrapa(); else empezarParejas();
+  ['mapa', 'minis', 'finMini', 'parejas', 'adivina'].forEach(k => $(k).classList.add('oculto')); document.body.classList.remove('enPar', 'enAtrapa');
+  ({ atrapa: empezarAtrapa, parejas: empezarParejas, adivina: empezarAdivina, respira: empezarRespira })[id]();
 }
 function mostrarFinMini(tit, txt, id) {
   $('fmTit').textContent = tit; $('fmTxt').textContent = txt;
@@ -1367,7 +1423,7 @@ function empezarAtrapa() {
   J.estado = 'mini'; J.camX = 0; J.particulas = []; temaMusica = 3;
   $('hud').classList.remove('oculto'); $('hudNivel').textContent = '🫙 Atrapa las luces'; $('hudLuces').textContent = '0';
   $('luzIcono').style.background = '#FFC800'; $('luzIcono').style.boxShadow = '0 0 12px 4px #FFC800';
-  if (TACTIL) { $('mandos').classList.remove('oculto'); $('bSalto').style.display = 'none'; }
+  if (TACTIL) { $('mandos').classList.remove('oculto'); $('bSalto').style.display = 'none'; document.body.classList.add('enAtrapa'); }
   decir('mini1');
 }
 const BOCA = 540;
@@ -1417,7 +1473,7 @@ function dibujarAtrapa() {
   }
   // Sombri y el personaje animan desde los lados
   pinta(M.feliz > 0 ? 'sombri_feliz' : M.susto > 0 ? 'sombri_miedo' : 'sombri' + (Math.floor(J.t * 6) % 4), TACTIL ? W - 250 : 110, 640 + Math.sin(J.t * 2.4) * 8, 0.16);
-  pinta(pref() + (M.feliz > 0 ? '_feliz' : '_idle0'), W - 120, 705, 0.16, true);
+  pinta(pref() + (M.feliz > 0 ? '_feliz' : '_idle0'), TACTIL ? W - 380 : W - 120, 705, 0.16, true);
   for (const c of M.cosas) {
     if (c.tipo === 'nube') nubecita(c.x + Math.sin(J.t * 3 + c.fase) * 8, c.y);
     else estrellaLuz(c.x, c.y, c.tipo === 'gorda' ? '#FFD23F' : c.color, c.fase, c.tipo === 'gorda' ? 1.7 : 1.05);
@@ -1480,6 +1536,111 @@ function terminarParejas(m) {
   decir('minifin');
 }
 
+// --- 3) ¿Cómo se siente? (adivina la emoción de cada situación)
+const SITUACIONES = [
+  ['miedo', '🌑', 'Se ha ido la luz y está todo oscuro.'], ['miedo', '⛈️', 'Hay una tormenta con muchos truenos.'],
+  ['vergüenza', '🍝', 'Se le ha caído la bandeja delante de toda la clase.'], ['vergüenza', '🎤', 'Tiene que cantar delante de todo el cole.'],
+  ['enfado', '📄', 'Su hermano le ha roto el dibujo que había hecho.'], ['enfado', '🛝', 'Le han quitado el columpio sin pedírselo.'],
+  ['alegría', '🎂', '¡Hoy es su cumpleaños y vienen todos sus amigos!'], ['alegría', '⚽', 'Ha encontrado la pelota que había perdido.'],
+  ['timidez', '🏫', 'Es su primer día en un cole nuevo y no conoce a nadie.'], ['timidez', '👋', 'Un niño nuevo le dice «hola» y no sabe qué contestar.'],
+  ['tristeza', '🚚', 'Su mejor amigo se ha ido a vivir muy lejos.'], ['tristeza', '🧸', 'Se le ha perdido su peluche favorito.'],
+  ['ilusión', '🏖️', 'Mañana se van de viaje a la playa.'], ['ilusión', '🎁', 'Esta noche vienen los Reyes Magos.'],
+  ['nervios', '📝', 'Mañana tiene un examen muy importante.'], ['nervios', '🏆', 'Va a jugar su primer partido con el equipo.'],
+  ['cariño', '🤗', 'La abuela le da un abrazo muy fuerte.'], ['cariño', '🐶', 'Su perro le espera en la puerta moviendo la cola.'],
+];
+const mezcla = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function empezarAdivina() {
+  const usadas = new Set(), rondas = [];
+  for (const s of mezcla(SITUACIONES.slice())) { if (rondas.length < 8 && !usadas.has(s[0])) { rondas.push(s); usadas.add(s[0]); } }
+  for (const s of mezcla(SITUACIONES.slice())) if (rondas.length < 8 && !rondas.includes(s)) rondas.push(s);
+  M = { tipo: 'adivina', rondas: mezcla(rondas), i: 0, pts: 0, fallo: false, bloq: false };
+  J.estado = 'mini'; $('hud').classList.add('oculto'); $('mandos').classList.add('oculto');
+  if (!IMG_EMO) IMG_EMO = Object.fromEntries(Object.keys(COL_EMO).map(e => [e, imgEmo(e)]));
+  $('adivina').classList.remove('oculto'); document.body.classList.add('enPar');
+  rondaAdivina(); decir('mini3');
+}
+function rondaAdivina() {
+  const m = M, [emo, emoji, txt] = m.rondas[m.i];
+  m.fallo = false; m.bloq = false;
+  $('adiNum').textContent = (m.i + 1) + ' / ' + m.rondas.length;
+  $('sitEmoji').textContent = emoji; $('sitTxt').textContent = txt;
+  const otras = mezcla(Object.keys(COL_EMO).filter(e => e !== emo)).slice(0, 2);
+  $('opciones').innerHTML = mezcla([emo, ...otras]).map(e => `<button class="opcion" data-e="${e}"><img src="${IMG_EMO[e]}" alt=""><span>${NOM_EMO[e]}</span></button>`).join('');
+  document.querySelectorAll('#opciones .opcion').forEach(b => b.onclick = () => elegirAdivina(b, emo));
+}
+function elegirAdivina(b, emo) {
+  const m = M; if (!m || m.tipo !== 'adivina' || m.bloq) return;
+  if (b.dataset.e === emo) {
+    m.bloq = true; b.classList.add('bien'); sfx('bien'); if (!m.fallo) m.pts++;
+    avisar('✨ ¡Sí! Siente ' + NOM_EMO[emo].toLowerCase(), 1300);
+    setTimeout(() => { if (M !== m) return; m.i++; if (m.i < m.rondas.length) rondaAdivina(); else terminarAdivina(m); }, 1500);
+  } else { m.fallo = true; b.classList.add('mal'); sfx('nube'); }
+}
+function terminarAdivina(m) {
+  const rec = G.rec.adivina || 0, nuevo = m.pts > rec;
+  if (nuevo) { G.rec.adivina = m.pts; guardar(); }
+  mostrarFinMini('🎭 ¡' + m.pts + ' de ' + m.rondas.length + ' a la primera!', nuevo && rec ? '🏆 ¡Nuevo récord!' : '🏆 Tu récord: ' + G.rec.adivina + ' de 8', 'adivina');
+  decir('minifin');
+}
+$('bSalirAdi').onclick = () => { if (vozActual) vozActual.pause(); $('bocadillo').classList.add('oculto'); mostrarMapa(); };
+// --- 4) Respira con Sombri (mantener pulsado = coger aire, soltar = soltarlo)
+const RESP_TOTAL = 5, RESP_SEG = 3.5;
+function empezarRespira() {
+  M = { tipo: 'respira', t: 0, k: 0, lleno: false, hechas: 0, pulsa: false, fin: false, brillo: 0 };
+  J.estado = 'mini'; J.camX = 0; J.particulas = []; temaMusica = 5;
+  $('hud').classList.add('oculto'); $('mandos').classList.add('oculto'); document.body.classList.add('enPar');
+  decir('mini4');
+}
+const pulsandoRespira = () => M.pulsa || T.salto || T.der || T.izq;
+addEventListener('pointerdown', e => { if (M && M.tipo === 'respira' && e.target === cv) M.pulsa = true; });
+addEventListener('pointerup', () => { if (M && M.tipo === 'respira') M.pulsa = false; });
+addEventListener('pointercancel', () => { if (M && M.tipo === 'respira') M.pulsa = false; });
+function actualizarRespira(dt) {
+  const m = M; J.t += dt; m.t += dt; m.brillo = Math.max(0, m.brillo - dt);
+  if (!m.fin) {
+    if (pulsandoRespira()) m.k = Math.min(1, m.k + dt / RESP_SEG); else m.k = Math.max(0, m.k - dt / RESP_SEG);
+    if (m.k >= 0.98 && !m.lleno) { m.lleno = true; sfx('luz'); }
+    if (m.lleno && m.k <= 0.03) {
+      m.lleno = false; m.hechas++; m.brillo = 1; sfx('bien');
+      for (let k = 0; k < 24; k++) chispa(W / 2, 360, ['#FFE3A0', '#FFC93C', '#FFFFFF', '#B9A8FF'][k % 4]);
+      if (m.hechas >= RESP_TOTAL) { m.fin = true; terminarRespira(m); }
+    }
+  }
+  for (const p of J.particulas) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.v -= dt; }
+  J.particulas = J.particulas.filter(p => p.v > 0);
+}
+function lerpColor(a, b, k) { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); }
+function dibujarRespira() {
+  const m = M, cx = W / 2, cy = 360, q = m.hechas / RESP_TOTAL;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#120B3A'); g.addColorStop(0.6, lerpColor('#2C1E6E', '#6B4A12', q)); g.addColorStop(1, lerpColor('#4A2F8A', '#C98A2B', q));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (const [x, y, r, f] of J.estrellas) { const sx = x % W; ctx.globalAlpha = 0.35 + 0.4 * Math.sin(J.t * 2 + f); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx, y * 0.9, r, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  const R = 90 + 190 * Math.sin(m.k * Math.PI / 2), col = lerpColor('#7FB8FF', '#FFD36B', q);
+  const gg = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, 10, cx, cy, R);
+  gg.addColorStop(0, 'rgba(255,255,255,.55)'); gg.addColorStop(0.5, col + '66'); gg.addColorStop(1, col + '22');
+  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 5; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 3; ctx.setLineDash([8, 12]); ctx.beginPath(); ctx.arc(cx, cy, 280, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  const n = m.fin ? 'sombri_dorado' : (m.hechas === 0 && m.k < 0.3) ? 'sombri_miedo' : (m.brillo > 0 || m.hechas >= 3) ? 'sombri_feliz' : 'sombri' + (Math.floor(J.t * 4) % 4);
+  pinta(n, cx, cy + 70 + Math.sin(J.t * 2) * 6, 0.14 + 0.05 * m.k);
+  particulas();
+  ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.font = '700 42px Fredoka, Arial';
+  const pul = pulsandoRespira(), sube = pul && m.k < 0.98, baja = !pul && m.lleno;
+  const num = sube ? Math.min(4, Math.floor(m.k * 4) + 1) : baja ? Math.min(4, Math.floor((1 - m.k) * 4) + 1) : 0;
+  const txt = m.fin ? '¡Sombri está tranquilo! ✨' : m.lleno ? (pul ? '¡Lleno! Ahora suelta despacito…' : 'Suelta el aire… ' + num) : sube ? 'Coge aire… ' + num : (TACTIL ? '👆 Mantén el dedo en la pantalla' : '⌨️ Mantén pulsada la barra espaciadora');
+  ctx.fillText(txt, cx, 70);
+  for (let i = 0; i < RESP_TOTAL; i++) { ctx.fillStyle = i < m.hechas ? '#FFC93C' : 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(cx - (RESP_TOTAL - 1) * 22 + i * 44, 690, 13, 0, 7); ctx.fill(); }
+  if (m.t < 4 && !m.fin) { ctx.globalAlpha = Math.min(1, 4 - m.t); ctx.font = '600 26px Fredoka, Arial'; ctx.fillStyle = '#E6DDFF'; ctx.fillText('Llena el globo despacito y vacíalo despacito. 5 veces.', cx, 112); ctx.globalAlpha = 1; }
+  ctx.fillStyle = 'rgba(15,9,40,.6)'; ctx.beginPath(); ctx.arc(W - 50, 50, 30, 0, 7); ctx.fill(); ctx.font = '28px Arial'; ctx.fillStyle = '#fff'; ctx.fillText('🗺️', W - 50, 60);
+}
+cv.addEventListener('click', e => { if (M && M.tipo === 'respira') { const x = (e.clientX - offX) / escala, y = (e.clientY - offY) / escala; if (Math.hypot(x - (W - 50), y - 50) < 40) { M.pulsa = false; if (vozActual) vozActual.pause(); $('bocadillo').classList.add('oculto'); mostrarMapa(); } } });
+async function terminarRespira(m) {
+  G.rec.respira = (G.rec.respira || 0) + 1; guardar();
+  await decir('resp_bien'); if (M !== m) return;
+  mostrarFinMini('🫧 ¡5 respiraciones!', 'Sombri está tranquilo y dorado ✨ Puedes respirar así siempre que lo necesites.', 'respira');
+}
+
 // ---------------------------------------------------------------- bucle
 let escala = 1, offX = 0, offY = 0;
 function ajustar() {
@@ -1494,7 +1655,11 @@ addEventListener('resize', ajustar); ajustar();
 let antes = performance.now();
 function bucle(ahora) {
   const dt = Math.min(0.033, (ahora - antes) / 1000); antes = ahora;
-  if (M && M.tipo === 'atrapa') {
+  if (M && M.tipo === 'respira') {
+    actualizarRespira(dt);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0B0722'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dibujarRespira(); ctx.restore();
+  } else if (M && M.tipo === 'atrapa') {
     actualizarAtrapa(dt);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0B0722'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dibujarAtrapa(); ctx.restore();
