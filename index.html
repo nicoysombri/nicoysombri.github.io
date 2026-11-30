@@ -3,11 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nico y Sombri · Cuentos y juegos de emociones</title>
-<meta name="description" content="Nico y Sombri: cuentos y un juego gratis para que los niños entiendan sus emociones. Sin anuncios y sin pedir datos.">
-<meta property="og:title" content="Nico y Sombri · Juega gratis">
-<meta property="og:description" content="El camino de las emociones: un juego gratis con Nico, Sombri, la abuela Alma y Azufre.">
+<title>Juego de emociones para niños gratis · Nico y Sombri</title>
+<meta name="description" content="Juego gratis para aprender las emociones: un juego educativo para que los niños de 4 a 10 años aprendan a reconocer y gestionar sus emociones: miedo, vergüenza, enfado, alegría, timidez, tristeza, nervios y más. Sin anuncios, sin registros y sin instalar nada.">
+<link rel="canonical" href="https://nicoysombri.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nicoysombri.github.io/">
+<meta property="og:title" content="Nico y Sombri · Juego de emociones para niños, gratis">
+<meta property="og:description" content="9 mundos, amigos, minijuegos y emocionitos que se calman con cariño. Gratis en el móvil, la tablet o el ordenador.">
+<meta property="og:image" content="https://nicoysombri.github.io/img/compartir.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/sombri_feliz.svg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Nico y Sombri: El camino de las emociones",
+  "url": "https://nicoysombri.github.io/juego/",
+  "image": "https://nicoysombri.github.io/img/compartir.jpg",
+  "description": "Juego educativo gratis para niños de 4 a 10 años sobre las emociones: miedo, vergüenza, enfado, alegría, timidez, tristeza, ilusión, nervios y cariño.",
+  "inLanguage": "es",
+  "genre": ["Educativo", "Plataformas"],
+  "gamePlatform": ["Navegador web", "Móvil", "Tablet", "Ordenador"],
+  "applicationCategory": "Game",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "audience": { "@type": "PeopleAudience", "suggestedMinAge": 4, "suggestedMaxAge": 10 },
+  "sameAs": ["https://www.youtube.com/@NicoySombri"]
+}
+</script>
 <link href="fuentes/fredoka.css" rel="stylesheet">
 <style>
   :root { --noche:#140C38; --noche2:#22145A; --morado:#4B2E9E; --oro:#FFC93C; --oroOsc:#B9861A; --tinta:#2B1B5E; --texto:#F3EEFF; --suave:#CFC2FF;
@@ -50,7 +74,13 @@
   h2 { font-size:clamp(32px, 5vw, 52px); margin:0 0 10px; line-height:1.05; font-weight:700; }
   .intro { font-size:clamp(17px, 2vw, 21px); color:var(--suave); max-width:720px; margin:0 0 34px; }
 
-  .emociones { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  .emociones { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .emo.timidez { background:#BFF3EC; } .emo.tristeza { background:#CFE0FF; } .emo.ilusion { background:#FFD9B5; } .emo.nervios { background:#E2F7C2; } .emo.carino { background:#F5CCFF; }
+  .extras { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:22px; }
+  .extras div { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:22px; padding:20px; }
+  .extras b { display:block; font-size:20px; color:#fff; margin:6px 0 4px; }
+  .extras span { font-size:34px; }
+  @media (max-width:860px) { .extras { grid-template-columns:repeat(2, 1fr); } }
   .emo { border-radius:26px; padding:22px 20px 24px; color:var(--tinta); position:relative; overflow:hidden; }
   .emo b { display:block; font-size:24px; line-height:1.1; margin:10px 0 6px; }
   .emo p { margin:0; font-size:16px; font-weight:500; }
@@ -104,13 +134,24 @@
   </header>
 
   <section class="envoltura" id="juego">
-    <h2>El camino de las emociones</h2>
-    <p class="intro">Ayuda a Nico y a su sombra, Sombri, a recoger las estrellitas de las emociones y a guardarlas en el frasco mágico. Son cuatro niveles, uno por cada emoción.</p>
+    <h2>Juego de emociones para niños, gratis</h2>
+    <p class="intro"><b>El camino de las emociones</b> es un juego gratis para aprender las emociones, pensado para peques de 4 a 10 años. Ayuda a Nico y a su sombra, Sombri, a recorrer los 9 mundos de Valdeluz, recoger las estrellitas de las emociones y guardarlas en el frasco mágico. En cada mundo aprenden a reconocer una emoción y qué hacer con ella.</p>
     <div class="emociones">
       <div class="emo miedo"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#2FA8FF" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>El jardín del miedo</b><p>Si aparece una nube del miedo, respiramos juntos: uno, dos, tres.</p></div>
       <div class="emo verg"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#FF3FB4" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>Los tejados de la vergüenza</b><p>Saltos por los tejados y trampolines de colores.</p></div>
       <div class="emo enfado"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#FF4A3D" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>El bosque del enfado</b><p>Plataformas que se mueven y el supersalto de Azufre.</p></div>
       <div class="emo alegria"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#FFC800" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>La colina de la alegría</b><p>¡La alegría crece cuando se comparte!</p></div>
+      <div class="emo timidez"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#00C2B0" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>El cole de la timidez</b><p>Conoce a Liam: una sonrisa y un «hola» abren puertas.</p></div>
+      <div class="emo tristeza"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#4F94FF" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>El río de la tristeza</b><p>Bajo la lluvia, un abrazo hace que la pena pese menos.</p></div>
+      <div class="emo ilusion"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#FF8A1F" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>La feria de la ilusión</b><p>Norias, toldos y plataformas que suben y bajan.</p></div>
+      <div class="emo nervios"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#9BE22D" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>La tormenta de los nervios</b><p>Viento que empuja… pero los nervios siempre pasan.</p></div>
+      <div class="emo carino"><svg class="estrella" viewBox="-22 -22 44 44"><path d="M0-19L4.7-6.5 18.1-5.9 7.6 2.5 11.2 15.4 0 8 -11.2 15.4 -7.6 2.5 -18.1-5.9 -4.7-6.5Z" fill="#E040FB" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><b>La noche de las estrellas</b><p>El cariño, como las estrellas, siempre está ahí.</p></div>
+    </div>
+    <div class="extras">
+      <div><span>💗</span><b>Emocionitos</b>No se pelea con nadie: se calman quedándose a su lado.</div>
+      <div><span>👫</span><b>Amigos</b>Juega con Amaya, Bruno o Liam, cada uno con su poder.</div>
+      <div><span>🎮</span><b>Minijuegos</b>Atrapa las luces con el frasco y busca las parejas de emociones.</div>
+      <div><span>⭐</span><b>Secretos</b>Pegatinas escondidas, trajes para Nico y la partida se guarda sola.</div>
     </div>
     <div class="paso">
       <div><b>Muévete</b>Con las flechas del teclado o con los botones de la pantalla.</div>
@@ -126,8 +167,9 @@
       <h2>Para mamá y papá</h2>
       <p class="intro">Al final de cada nivel, la abuela Alma explica la emoción con palabras sencillas. Es una buena excusa para hablar en casa de cómo nos sentimos.</p>
       <ul class="lista">
-        <li>Ideas fáciles para el miedo, la vergüenza, el enfado y la alegría.</li>
-        <li>Sin anuncios, sin compras y sin registros: no recogemos ningún dato.</li>
+        <li>Ideas fáciles para el miedo, la vergüenza, el enfado, la alegría, la timidez, la tristeza, la ilusión, los nervios y el cariño.</li>
+        <li>Sin anuncios, sin compras y sin registros: no recogemos ningún dato. La partida se guarda solo en vuestro aparato.</li>
+        <li>Útil también para maestros, en tutorías y en educación emocional en el aula.</li>
         <li>Voces y subtítulos en cada mensaje, para que también lo sigan los que aún no leen.</li>
         <li>Pregunta al terminar: «¿Qué haces tú cuando tienes miedo?».</li>
       </ul>
