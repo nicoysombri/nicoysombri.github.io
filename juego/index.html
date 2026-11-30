@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#140E33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nico y Sombri">
+<link rel="apple-touch-icon" href="icono-180.png">
 <title>Juego de emociones para niños · Nico y Sombri: El camino de las emociones</title>
 <meta name="description" content="Juego gratis para aprender las emociones, para niños de 4 a 10 años: 9 mundos, amigos, minijuegos y emocionitos que se calman con cariño. Sin anuncios ni registros.">
 <link rel="canonical" href="https://nicoysombri.github.io/juego/">
@@ -150,6 +157,7 @@
   <h1>Nico <span>y</span> Sombri</h1>
   <h2>El camino de las emociones</h2>
   <button class="boton" id="bJugar">▶ ¡A jugar!</button>
+  <div class="ayuda oculto" id="avisoIos" style="background:rgba(255,255,255,.12);border-radius:16px;padding:8px 14px;color:#FFE3A0">📲 Para jugar en pantalla completa: pulsa <b>Compartir</b> ⬆️ y luego <b>«Añadir a pantalla de inicio»</b>.</div>
   <div class="ayuda" id="ayudaTeclas">Muévete con las flechas ← → y salta con la barra espaciadora o la flecha ↑.<br>En el móvil o la tablet, usa los botones de la pantalla.</div>
 </div>
 
@@ -164,7 +172,7 @@
 
 <div id="mapa" class="capa oculto">
   <svg class="fondoMapa" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" id="mapaSvg"></svg>
-  <div class="cab"><h1>🗺️ Valdeluz <img id="caraPj" alt="" style="height:1.3em;vertical-align:middle"></h1><div style="display:flex;gap:10px"><button class="botonP" id="bMinis" style="background:#FF7EC8">🎮<span class="txt"> Minijuegos</span></button><button class="botonP" id="bPjs">👫<span class="txt"> Personajes</span></button><button class="botonP" id="bAlbum">📒<span class="txt"> Álbum</span></button><button class="botonP" id="bSonidoMapa">🔊</button></div></div>
+  <div class="cab"><h1>🗺️ Valdeluz <img id="caraPj" alt="" style="height:1.3em;vertical-align:middle"></h1><div style="display:flex;gap:10px"><button class="botonP" id="bMinis" style="background:#FF7EC8">🎮<span class="txt"> Minijuegos</span></button><button class="botonP" id="bPjs">👫<span class="txt"> Personajes</span></button><button class="botonP" id="bAlbum">📒<span class="txt"> Álbum</span></button><button class="botonP" id="bSonidoMapa">🔊</button><button class="botonP oculto" id="bPantalla" title="Pantalla completa">⛶</button></div></div>
   <div id="nodos"></div>
 </div>
 <div id="album" class="capa oculto">
@@ -633,7 +641,19 @@ async function empezarNivel(i) {
   J.estado = 'jugar';
   if (i === 0 && G.pj === 'nico') decir('vamos');
 }
+// ---------------------------------------------------------------- pantalla completa en móvil (quita la barra del navegador)
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const INSTALADO = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
+const PUEDE_PC = !!document.documentElement.requestFullscreen;
+function pantallaCompleta() {
+  if (!TACTIL || !PUEDE_PC || document.fullscreenElement) return;
+  document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {});
+}
+if (TACTIL && PUEDE_PC) $('bPantalla').classList.remove('oculto');
+$('bPantalla').onclick = () => document.fullscreenElement ? document.exitFullscreen() : pantallaCompleta();
+if (IOS && !INSTALADO) $('avisoIos').classList.remove('oculto');
 $('bJugar').onclick = async () => {
+  pantallaCompleta();
   iniciarAudio();
   $('titulo').classList.add('oculto');
   J.frasco = NIVELES.map((d, i) => G.est[i] ? { color: d.color } : null).filter(Boolean);
@@ -660,6 +680,7 @@ function mostrarMapa() {
   document.querySelectorAll('#nodos .nodo').forEach(b => b.onclick = () => {
     const i = +b.dataset.i;
     if (!abierto(i)) { avisar('🔒 Primero termina el nivel ' + i); return; }
+    pantallaCompleta();
     $('mapa').classList.add('oculto'); $('hud').classList.remove('oculto'); if (TACTIL) $('mandos').classList.remove('oculto');
     empezarNivel(i);
   });
