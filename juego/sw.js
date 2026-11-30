@@ -1,0 +1,21 @@
+// Nico y Sombri · para jugar sin internet. Versión 20261130-2139
+const CACHE = 'nicoysombri-20261130-2139';
+const ARCHIVOS = ['./', 'index.html', 'sprites.js', 'manifest.json', 'icono-192.png', 'icono-512.png', 'icono-180.png', '../fuentes/fredoka.css', '../fuentes/fredoka-latin.woff2', '../fuentes/fredoka-latin-ext.woff2', 'audio/a1.mp3', 'audio/a2.mp3', 'audio/a3.mp3', 'audio/a4.mp3', 'audio/a5.mp3', 'audio/a6.mp3', 'audio/a7.mp3', 'audio/a8.mp3', 'audio/a9.mp3', 'audio/abrazo.mp3', 'audio/adi0.mp3', 'audio/adi1.mp3', 'audio/adi10.mp3', 'audio/adi11.mp3', 'audio/adi12.mp3', 'audio/adi13.mp3', 'audio/adi14.mp3', 'audio/adi15.mp3', 'audio/adi16.mp3', 'audio/adi17.mp3', 'audio/adi18.mp3', 'audio/adi19.mp3', 'audio/adi2.mp3', 'audio/adi20.mp3', 'audio/adi21.mp3', 'audio/adi22.mp3', 'audio/adi23.mp3', 'audio/adi24.mp3', 'audio/adi25.mp3', 'audio/adi26.mp3', 'audio/adi27.mp3', 'audio/adi28.mp3', 'audio/adi29.mp3', 'audio/adi3.mp3', 'audio/adi30.mp3', 'audio/adi31.mp3', 'audio/adi32.mp3', 'audio/adi33.mp3', 'audio/adi34.mp3', 'audio/adi35.mp3', 'audio/adi36.mp3', 'audio/adi37.mp3', 'audio/adi38.mp3', 'audio/adi39.mp3', 'audio/adi4.mp3', 'audio/adi40.mp3', 'audio/adi41.mp3', 'audio/adi42.mp3', 'audio/adi43.mp3', 'audio/adi44.mp3', 'audio/adi45.mp3', 'audio/adi46.mp3', 'audio/adi47.mp3', 'audio/adi48.mp3', 'audio/adi49.mp3', 'audio/adi5.mp3', 'audio/adi50.mp3', 'audio/adi51.mp3', 'audio/adi52.mp3', 'audio/adi53.mp3', 'audio/adi54.mp3', 'audio/adi6.mp3', 'audio/adi7.mp3', 'audio/adi8.mp3', 'audio/adi9.mp3', 'audio/azufre.mp3', 'audio/bien.mp3', 'audio/bien2.mp3', 'audio/bien3.mp3', 'audio/bien7.mp3', 'audio/bien8.mp3', 'audio/bien9.mp3', 'audio/busca.mp3', 'audio/caida.mp3', 'audio/emo1.mp3', 'audio/emo2.mp3', 'audio/emotodos.mp3', 'audio/final.mp3', 'audio/intro.mp3', 'audio/juntos.mp3', 'audio/liam1.mp3', 'audio/mapa.mp3', 'audio/mini1.mp3', 'audio/mini2.mp3', 'audio/mini3.mp3', 'audio/mini4.mp3', 'audio/mini5.mp3', 'audio/mini6.mp3', 'audio/minifin.mp3', 'audio/minis.mp3', 'audio/n1.mp3', 'audio/n2.mp3', 'audio/n3.mp3', 'audio/n4.mp3', 'audio/n5.mp3', 'audio/n6.mp3', 'audio/n7.mp3', 'audio/n8.mp3', 'audio/n9.mp3', 'audio/nom_alegria.mp3', 'audio/nom_amistad.mp3', 'audio/nom_amor.mp3', 'audio/nom_carino.mp3', 'audio/nom_enfado.mp3', 'audio/nom_ilusion.mp3', 'audio/nom_miedo.mp3', 'audio/nom_nervios.mp3', 'audio/nom_timidez.mp3', 'audio/nom_tristeza.mp3', 'audio/nom_verguenza.mp3', 'audio/nube.mp3', 'audio/nube7.mp3', 'audio/nube8.mp3', 'audio/nube9.mp3', 'audio/pareja.mp3', 'audio/pegatina.mp3', 'audio/resp_bien.mp3', 'audio/respira.mp3', 'audio/si_alegria.mp3', 'audio/si_amistad.mp3', 'audio/si_amor.mp3', 'audio/si_carino.mp3', 'audio/si_enfado.mp3', 'audio/si_ilusion.mp3', 'audio/si_miedo.mp3', 'audio/si_nervios.mp3', 'audio/si_timidez.mp3', 'audio/si_tristeza.mp3', 'audio/si_verguenza.mp3', 'audio/snif.mp3', 'audio/timido.mp3', 'audio/todo.mp3', 'audio/todos4.mp3', 'audio/vamos.mp3', 'audio/viento.mp3'];
+self.addEventListener('install', e => {
+  // de uno en uno y con reintento: si alguno falla, se guardan los demás y el que falte se guarda la próxima vez que se use
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    for (let i = 0; i < ARCHIVOS.length; i += 6) await Promise.all(ARCHIVOS.slice(i, i + 6).map(u => fetch(u).then(r => r.ok && c.put(u, r)).catch(() => fetch(u).then(r => r.ok && c.put(u, r)).catch(() => {}))));
+  }).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('nicoysombri-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  const pagina = e.request.mode === 'navigate';
+  if (pagina) { // la página: primero internet (para tener siempre la última versión), si no hay, la guardada
+    e.respondWith(fetch(e.request).then(r => { const copia = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copia)); return r; }).catch(() => caches.match('index.html')));
+    return;
+  }
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(x => { if (x.ok && new URL(e.request.url).origin === location.origin) { const copia = x.clone(); caches.open(CACHE).then(c => c.put(e.request, copia)); } return x; })));
+});

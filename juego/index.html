@@ -151,8 +151,9 @@
   #situacion p { margin:0; font-size:clamp(18px, min(3vw, 5vh), 32px); font-weight:700; line-height:1.2; text-align:left; }
   #situacion small { display:block; color:#6A4FB3; font-size:.6em; margin-top:4px; }
   #opciones { display:flex; gap:clamp(10px, 2vw, 24px); flex-wrap:wrap; justify-content:center; }
-  .opcion { width:min(25vw, 30vh, 200px); background:#FFFDF6; border:5px solid transparent; border-radius:24px; padding:8px; display:flex; flex-direction:column; align-items:center; cursor:pointer; font:inherit; font-weight:700; color:#2B1B5E; font-size:clamp(15px, min(2.2vw, 4vh), 22px); box-shadow:0 6px 0 rgba(0,0,0,.3); transition:transform .15s; }
+  .opcion { transition:transform .22s cubic-bezier(.3,1.6,.5,1), box-shadow .22s; width:min(25vw, 30vh, 200px); background:#FFFDF6; border:5px solid transparent; border-radius:24px; padding:8px; display:flex; flex-direction:column; align-items:center; cursor:pointer; font:inherit; font-weight:700; color:#2B1B5E; font-size:clamp(15px, min(2.2vw, 4vh), 22px); box-shadow:0 6px 0 rgba(0,0,0,.3); transition:transform .15s; }
   .opcion img { width:80%; }
+  .opcion.pum { border-color:#FFC93C; transform:scale(1.16); box-shadow:0 0 0 6px rgba(255,201,60,.45), 0 10px 0 rgba(0,0,0,.3); }
   .opcion.bien { border-color:#7CFF4F; transform:scale(1.08); }
   .opcion.mal { animation:tiembla .4s; opacity:.55; }
   @keyframes tiembla { 25% { transform:translateX(-8px); } 75% { transform:translateX(8px); } }
@@ -160,8 +161,8 @@
   @media (max-height: 520px) {
     #minis { gap:8px; }
     #minis h2 { font-size:24px; }
-    #minis .fila { flex-wrap:nowrap; gap:8px; }
-    #minis .tarj { width:min(23vw, 190px); padding:8px; border-radius:18px; }
+    #minis .fila { flex-wrap:nowrap; gap:6px; }
+    #minis .tarj { width:min(18.6vw, 170px); padding:8px; border-radius:18px; }
     #minis .tarj img { height:min(22vh, 90px); }
     #minis .tarj b { font-size:15px; }
     #minis .tarj small { font-size:11px; }
@@ -169,6 +170,22 @@
     #minis .tarj.no::after { font-size:44px; top:calc(10px + min(22vh, 90px) * .72); }
     #minis .boton { font-size:18px; }
   }
+  #buscaS { padding:0; z-index:5; justify-content:flex-start; background:#22145A; }
+  #buscaS .cabP { position:absolute; top:max(8px, env(safe-area-inset-top)); left:0; right:0; z-index:4; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; font-size:clamp(17px, min(3vw, 5vh), 30px); font-weight:700; }
+  #buscaS .cabP .pill { display:flex; align-items:center; gap:8px; background:#FFFDF6; color:#2B1B5E; border-radius:999px; padding:2px 14px 2px 4px; box-shadow:0 4px 0 rgba(0,0,0,.25); }
+  #buscaS .cabP .pill img { height:clamp(32px, 8vh, 52px); }
+  #buscaS .cabP .pill small { font-size:.75em; color:#6A4FB3; }
+  #buscaS .botonP { font:inherit; font-weight:700; font-size:clamp(16px, 2.4vw, 24px); color:#2B1B5E; background:#fff; border:0; border-radius:999px; padding:.3em .8em; box-shadow:0 5px 0 rgba(0,0,0,.25); cursor:pointer; }
+  #sala { position:absolute; inset:0; overflow:hidden; }
+  #sala .deco { position:absolute; pointer-events:none; font-size:clamp(60px, 22vmin, 200px); opacity:.9; transform:translate(-50%,-50%); }
+  #sala .obj { position:absolute; transform:translate(-50%,-50%); font-size:clamp(46px, 15vmin, 130px); line-height:1; background:none; border:0; padding:0; cursor:pointer; z-index:3; transition:transform .35s cubic-bezier(.3,1.5,.5,1); filter:drop-shadow(0 6px 4px rgba(0,0,0,.3)); }
+  #sala .obj.quita { transform:translate(-5%,-120%) rotate(18deg) scale(.85); }
+  #sala .obj:active { scale:.95; }
+  #sala .emoE { position:absolute; transform:translate(-50%,-50%); width:clamp(44px, 13vmin, 110px); z-index:2; cursor:pointer; transition:transform .25s; border:0; background:none; padding:0; }
+  #sala .emoE img { width:100%; display:block; }
+  #sala .emoE.mal { animation:tiembla .4s; }
+  #sala .emoE.ok { transform:translate(-50%,-50%) scale(1.5); opacity:0; transition:transform .6s, opacity .6s .3s; pointer-events:none; }
+  #sala .emoE.brilla { filter:drop-shadow(0 0 14px #FFE27A) drop-shadow(0 0 30px #FFC93C); animation:late .8s ease-in-out infinite; z-index:4; }
   #minis .tarj.no::after { content:'🔒'; position:absolute; left:72%; top:calc(18px + clamp(80px, 22vh, 170px) * .72); transform:translate(-50%,-50%); font-size:clamp(54px, 9vh, 92px); filter:drop-shadow(0 4px 4px rgba(0,0,0,.45)); pointer-events:none; animation:candado 1.6s ease-in-out infinite; }
   #parejas { justify-content:flex-start; padding-top:max(10px, env(safe-area-inset-top)); }
   #parejas .cabP { display:flex; align-items:center; gap:14px; font-size:clamp(20px, 3.4vw, 34px); font-weight:700; }
@@ -246,8 +263,12 @@
 </div>
 <div id="adivina" class="capa oculto">
   <div class="cabP"><b>🎭 ¿Cómo se siente?</b><span id="adiNum">1 / 8</span><button class="botonP" id="bSalirAdi" title="Mapa">🗺️</button></div>
-  <div id="situacion"><span class="emoji" id="sitEmoji"></span><p><span id="sitTxt"></span><small>¿Cómo se siente?</small></p></div>
+  <div id="situacion"><span class="emoji" id="sitEmoji"></span><p><span id="sitTxt"></span><small>¿Cómo se siente?</small></p><button class="botonP" id="bOirAdi" title="Escuchar otra vez" style="font-size:clamp(26px, 5vh, 40px);padding:.15em .45em">🔊</button></div>
   <div id="opciones"></div>
+</div>
+<div id="buscaS" class="capa oculto">
+  <div class="cabP"><span class="pill"><img id="busImg" alt=""><span><small>Busca:</small> <span id="busNom"></span> <span id="busCuenta">0/4</span></span></span><button class="botonP" id="bPista" title="Pista">💡</button><button class="botonP" id="bSalirBus" title="Mapa">🗺️</button></div>
+  <div id="sala"></div>
 </div>
 <div id="finMini" class="capa oculto"><div class="caja2"><h2 id="fmTit"></h2><p id="fmTxt"></p><div class="fila"><button class="boton" id="bOtraMini">↻ Otra vez</button><button class="boton gris" id="bMiniMapa">🗺️ Mapa</button></div></div></div>
 <div id="aviso" class="oculto"></div>
@@ -398,6 +419,10 @@ const VOZ = {
   pareja: ['sombri', '¡Bien! ¡Otra pareja!'],
   mini3: ['narradora', '¿Cómo se siente? Mira lo que le pasa, y elige la carita de su emoción.'],
   mini4: ['narradora', 'Respira con Sombri. Mantén pulsado para llenar el globo despacito, y suelta para vaciarlo.'],
+  mini5: ['narradora', '¡La carretera de las emociones! Conduce y recoge los emocionitos que te diga. Esquiva las nubes. Inclina el móvil para girar.'],
+  busca: ['narradora', '¡Ahora busca...'],
+  mini6: ['narradora', '¡Busca y encuentra! Los emocionitos se han escondido entre los juguetes. Toca los juguetes para mirar debajo.'],
+  todos4: ['narradora', '¡Los has encontrado todos!'],
   resp_bien: ['narradora', '¡Muy bien! Sombri está tranquilo y brilla como el oro.'],
   n7: ['narradora', 'La feria de la ilusión.'], n8: ['narradora', 'La tormenta de los nervios.'], n9: ['narradora', 'La noche de las estrellas.'],
   bien7: ['narradora', '¡Muy bien! Ahora puedes disfrutar con calma.'],
@@ -529,9 +554,9 @@ const TRAJES_NICO = [
 const pref = () => G.pj === 'nico' ? (G.traje || 'nico') : G.pj;
 
 // ---------------------------------------------------------------- emocionitos (fase 3): no se pelean, se calman
-const COL_EMO = { miedo: '#8C7BFF', 'vergüenza': '#FF7EC8', enfado: '#FF4A3D', 'alegría': '#FFC800', timidez: '#00C2B0', tristeza: '#4F94FF', 'ilusión': '#FF8A1F', nervios: '#9BE22D', 'cariño': '#E040FB' };
-const NOM_EMO = { miedo: 'Miedo', 'vergüenza': 'Vergüenza', enfado: 'Enfado', 'alegría': 'Alegría', timidez: 'Timidez', tristeza: 'Tristeza', 'ilusión': 'Ilusión', nervios: 'Nervios', 'cariño': 'Cariño' };
-const FRASE_EMO = { miedo: ['Tengo miedo…', '¡Ya no tengo miedo!'], 'vergüenza': ['Me da vergüenza…', '¡Gracias por estar conmigo!'], enfado: ['¡Grrr! ¡Estoy enfadado!', 'Ya estoy más tranquilo'], 'alegría': ['¡Quiero compartir mi alegría!', '¡Yupi! ¡Alegría compartida!'], timidez: ['Ho… hola…', '¡Hola! ¿Jugamos?'], tristeza: ['Estoy triste…', 'Gracias por el abrazo'], 'ilusión': ['¿Cuándo empieza? ¡No puedo esperar!', '¡Qué bien! Lo disfruto con calma'], nervios: ['¡Ay, qué nervios!', 'Ya estoy más tranquilo'], 'cariño': ['Me siento solito…', '¡Gracias! Te quiero'] };
+const COL_EMO = { miedo: '#8C7BFF', 'vergüenza': '#FF7EC8', enfado: '#FF4A3D', 'alegría': '#FFC800', timidez: '#00C2B0', tristeza: '#4F94FF', 'ilusión': '#FF8A1F', nervios: '#9BE22D', 'cariño': '#E040FB', amor: '#FF3D7F', amistad: '#29C5F6' };
+const NOM_EMO = { miedo: 'Miedo', 'vergüenza': 'Vergüenza', enfado: 'Enfado', 'alegría': 'Alegría', timidez: 'Timidez', tristeza: 'Tristeza', 'ilusión': 'Ilusión', nervios: 'Nervios', 'cariño': 'Cariño', amor: 'Amor', amistad: 'Amistad' };
+const FRASE_EMO = { miedo: ['Tengo miedo…', '¡Ya no tengo miedo!'], 'vergüenza': ['Me da vergüenza…', '¡Gracias por estar conmigo!'], enfado: ['¡Grrr! ¡Estoy enfadado!', 'Ya estoy más tranquilo'], 'alegría': ['¡Quiero compartir mi alegría!', '¡Yupi! ¡Alegría compartida!'], timidez: ['Ho… hola…', '¡Hola! ¿Jugamos?'], tristeza: ['Estoy triste…', 'Gracias por el abrazo'], 'ilusión': ['¿Cuándo empieza? ¡No puedo esperar!', '¡Qué bien! Lo disfruto con calma'], nervios: ['¡Ay, qué nervios!', 'Ya estoy más tranquilo'], 'cariño': ['Me siento solito…', '¡Gracias! Te quiero'], amor: ['¡Te quiero mucho!', '¡Te quiero mucho!'], amistad: ['¿Quieres ser mi amigo?', '¡Amigos para siempre!'] };
 const EMOS_POS = [[1150, 3350], [950, 1550], [1330, 2420], [1300, 3000], [1250, 2100], [1100, 1900], [1150, 3950], [1060, 3020], [1080, 2000]];
 const TOTAL_EMOS = EMOS_POS.flat().length;
 const nEmos = () => Object.values(G.emo).filter(Boolean).length;
@@ -549,11 +574,12 @@ function dibujarEmo(c, x, y, r, emo, feliz, t) {
   c.fillStyle = col; c.strokeStyle = 'rgba(43,27,94,.55)'; c.lineWidth = Math.max(2, r * 0.07);
   for (const s of [-1, 1]) { c.beginPath(); c.ellipse(x + s * r * 0.42, y + r * 0.9, r * 0.27, r * 0.16, 0, 0, 7); c.fill(); c.stroke(); }
   // antenita
-  c.strokeStyle = col; c.lineWidth = r * 0.13; c.beginPath(); c.moveTo(x, y - r * 0.9); c.quadraticCurveTo(x + r * 0.35, y - r * 1.45, x + r * 0.08, y - r * 1.38); c.stroke();
-  c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(x + r * 0.08, y - r * 1.38, r * 0.12, 0, 7); c.fill();
+  if (emo !== 'amor') { c.strokeStyle = col; c.lineWidth = r * 0.13; c.beginPath(); c.moveTo(x, y - r * 0.9); c.quadraticCurveTo(x + r * 0.35, y - r * 1.45, x + r * 0.08, y - r * 1.38); c.stroke();
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(x + r * 0.08, y - r * 1.38, r * 0.12, 0, 7); c.fill(); }
   // cuerpo blandito
   c.beginPath();
-  for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 2, rr = r * (1 + 0.05 * Math.sin(a * 3 + t * 3)), s = Math.sin(a); c.lineTo(x + Math.cos(a) * rr, y + s * rr * (s > 0 ? 0.92 : 1.05)); }
+  if (emo === 'amor') { const late = 1 + 0.06 * Math.sin(t * 6); for (let k = 0; k <= 60; k++) { const a = k / 60 * Math.PI * 2, hx = 16 * Math.pow(Math.sin(a), 3), hy = 13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a); c.lineTo(x + hx * r / 15 * late, y - hy * r / 15 * late - r * 0.05); } }
+  else for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 2, rr = r * (1 + 0.05 * Math.sin(a * 3 + t * 3)), s = Math.sin(a); c.lineTo(x + Math.cos(a) * rr, y + s * rr * (s > 0 ? 0.92 : 1.05)); }
   c.closePath();
   const g = c.createRadialGradient(x - r * 0.35, y - r * 0.45, r * 0.08, x, y, r * 1.1); g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.32, col); g.addColorStop(1, col);
   c.fillStyle = g; c.fill(); c.lineWidth = Math.max(2, r * 0.08); c.strokeStyle = 'rgba(43,27,94,.55)'; c.stroke();
@@ -566,7 +592,18 @@ function dibujarEmo(c, x, y, r, emo, feliz, t) {
   const sonrisa = () => { c.beginPath(); c.arc(x, y + r * 0.14, r * 0.27, 0.12 * Math.PI, 0.88 * Math.PI); c.closePath(); c.fillStyle = tinta; c.fill(); c.fillStyle = '#FF6B8A'; c.beginPath(); c.ellipse(x, y + r * 0.34, r * 0.12, r * 0.06, 0, 0, 7); c.fill(); };
   const triste = () => { c.beginPath(); c.arc(x, y + r * 0.52, r * 0.2, 1.2 * Math.PI, 1.8 * Math.PI); c.stroke(); };
   const cejas = (dentroArriba) => { for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x + s * (ex + er), ey - er * (dentroArriba ? 1.25 : 1.6)); c.lineTo(x + s * (ex - er * 0.9), ey - er * (dentroArriba ? 1.75 : 1.05)); c.stroke(); } };
-  if (feliz || emo === 'alegría') { ojosFelices(); sonrisa(); mejillas(0.6); }
+  if (emo === 'amor') {
+    c.fillStyle = '#fff';
+    for (const s of [-1, 1]) { const hx = x + s * ex, hy = ey; c.beginPath(); c.moveTo(hx, hy + er * 0.9); c.bezierCurveTo(hx - er * 1.6, hy - er * 0.2, hx - er * 0.6, hy - er * 1.4, hx, hy - er * 0.4); c.bezierCurveTo(hx + er * 0.6, hy - er * 1.4, hx + er * 1.6, hy - er * 0.2, hx, hy + er * 0.9); c.fill(); }
+    sonrisa(); mejillas(0.5);
+    for (let k = 0; k < 2; k++) { const f = (t * 0.7 + k * 0.5) % 1; c.globalAlpha = 1 - f; c.fillStyle = '#FF8FB8'; c.font = 'bold ' + Math.round(r * 0.4) + 'px Arial'; c.textAlign = 'center'; c.fillText('♥', x + (k ? 1 : -1) * r * 0.9, y - r * (0.6 + f * 0.7)); }
+    c.globalAlpha = 1;
+  } else if (emo === 'amistad') {
+    ojosFelices(); sonrisa(); mejillas(0.55);
+    c.fillStyle = col; c.strokeStyle = 'rgba(43,27,94,.55)'; c.lineWidth = Math.max(2, r * 0.06);
+    for (const s of [-1, 1]) { c.beginPath(); c.ellipse(x + s * r * 1.02, y + r * 0.15 - (s > 0 ? Math.abs(Math.sin(t * 5)) * r * 0.25 : 0), r * 0.2, r * 0.17, 0, 0, 7); c.fill(); c.stroke(); }
+    c.fillStyle = '#FFE27A'; c.font = 'bold ' + Math.round(r * 0.34) + 'px Arial'; c.textAlign = 'center'; c.fillText('★', x - r * 0.9, y - r * 0.85);
+  } else if (feliz || emo === 'alegría') { ojosFelices(); sonrisa(); mejillas(0.6); }
   else if (emo === 'miedo') {
     ojos(0, -0.3, 1.25); cejas(true);
     c.beginPath(); for (let k = 0; k <= 6; k++) c.lineTo(x - r * 0.24 + k * r * 0.08, y + r * 0.36 + (k % 2 ? -1 : 1) * r * 0.05); c.stroke();
@@ -720,7 +757,7 @@ function estrellasDe(i) { const e = G.est[i] || 0; return '★'.repeat(e) + '☆
 const POS = [[150, 560], [340, 430], [560, 540], [760, 380], [970, 500], [1150, 320], [960, 172], [690, 160], [420, 172]];
 function mostrarMapa() {
   J.estado = 'mapa'; N = null; M = null; $('bSalto').style.display = ''; document.body.classList.remove('enPar', 'enAtrapa');
-  ['hud', 'mandos', 'panel', 'cartel', 'final', 'album', 'pjs', 'minis', 'parejas', 'finMini', 'adivina'].forEach(id => $(id).classList.add('oculto'));
+  ['hud', 'mandos', 'panel', 'cartel', 'final', 'album', 'pjs', 'minis', 'parejas', 'finMini', 'adivina', 'buscaS'].forEach(id => $(id).classList.add('oculto'));
   $('mapa').classList.remove('oculto');
   $('caraPj').src = urlSVG(SPR[pref() + '_feliz']);
   if (!$('mapaSvg').innerHTML) $('mapaSvg').innerHTML = DIBUJO_MAPA;
@@ -1396,11 +1433,12 @@ let M = null, IMG_MINI = null, IMG_EMO = null;
 const MINIS = [
   { id: 'atrapa', nom: 'Atrapa las luces', txt: 'Mueve el frasco y atrapa las estrellitas', ok: () => nTerminados() >= 1, req: '🔒 Termina 1 nivel', rec: () => G.rec.atrapa ? '🏆 Récord: ' + G.rec.atrapa + ' ⭐' : '' },
   { id: 'adivina', nom: '¿Cómo se siente?', txt: 'Adivina la emoción de cada situación', ok: () => nTerminados() >= 3, req: '🔒 Termina 3 niveles', rec: () => G.rec.adivina ? '🏆 Récord: ' + G.rec.adivina + ' / 8' : '' },
-  { id: 'respira', nom: 'Respira con Sombri', txt: 'Llena el globo despacito y calma a Sombri', ok: () => nTerminados() >= 4, req: '🔒 Termina 4 niveles', rec: () => G.rec.respira ? '✨ Lo has hecho ' + G.rec.respira + (G.rec.respira > 1 ? ' veces' : ' vez') : '' },
+  { id: 'coche', nom: 'La carretera', txt: 'Conduce y recoge la emoción que te digan', ok: () => nTerminados() >= 4, req: '🔒 Termina 4 niveles', rec: () => G.rec.coche ? '🏆 Récord: ' + G.rec.coche + ' puntos' : '' },
+  { id: 'busca', nom: 'Busca y encuentra', txt: 'Encuentra los emocionitos escondidos', ok: () => nTerminados() >= 5, req: '🔒 Termina 5 niveles', rec: () => G.rec.busca != null ? '🏆 Récord: ' + (G.rec.busca ? G.rec.busca + ' pistas' : 'sin pistas') : '' },
   { id: 'parejas', nom: 'Parejas de emociones', txt: 'Busca las parejas de emocionitos', ok: () => nTerminados() >= 2, req: '🔒 Termina 2 niveles', rec: () => G.rec.parejas ? '🏆 Récord: ' + G.rec.parejas + ' intentos' : '' },
 ];
 function pintarMinis() {
-  if (!IMG_MINI) IMG_MINI = { atrapa: imgFrasco(), parejas: imgEmo('alegría'), adivina: imgEmo('ilusión'), respira: urlSVG(SPR.sombri_feliz) };
+  if (!IMG_MINI) IMG_MINI = { atrapa: imgFrasco(), parejas: imgEmo('alegría'), adivina: imgEmo('ilusión'), coche: imgCoche(), busca: imgEmo('timidez') };
   $('filaMinis').innerHTML = MINIS.map(m => { const ok = m.ok(); return `<button class="tarj ${ok ? '' : 'no'}" data-m="${m.id}"><img src="${IMG_MINI[m.id]}" alt=""><b>${m.nom}</b><small>${ok ? m.txt : m.req}</small><span class="rec">${ok ? m.rec() : ''}</span></button>`; }).join('');
   document.querySelectorAll('#filaMinis .tarj').forEach(b => b.onclick = () => { const m = MINIS.find(x => x.id === b.dataset.m); if (!m.ok()) { avisar(m.req); return; } empezarMini(m.id); });
 }
@@ -1409,8 +1447,8 @@ $('bCerrarMinis').onclick = $('bCerrarMinis2').onclick = () => $('minis').classL
 $('bSalirPar').onclick = () => { if (vozActual) vozActual.pause(); $('bocadillo').classList.add('oculto'); mostrarMapa(); };
 $('bMiniMapa').onclick = () => mostrarMapa();
 function empezarMini(id) {
-  ['mapa', 'minis', 'finMini', 'parejas', 'adivina'].forEach(k => $(k).classList.add('oculto')); document.body.classList.remove('enPar', 'enAtrapa');
-  ({ atrapa: empezarAtrapa, parejas: empezarParejas, adivina: empezarAdivina, respira: empezarRespira })[id]();
+  ['mapa', 'minis', 'finMini', 'parejas', 'adivina', 'buscaS'].forEach(k => $(k).classList.add('oculto')); document.body.classList.remove('enPar', 'enAtrapa');
+  ({ atrapa: empezarAtrapa, parejas: empezarParejas, adivina: empezarAdivina, coche: empezarCoche, busca: empezarBusca })[id]();
 }
 function mostrarFinMini(tit, txt, id) {
   $('fmTit').textContent = tit; $('fmTxt').textContent = txt;
@@ -1537,45 +1575,61 @@ function terminarParejas(m) {
 }
 
 // --- 3) ¿Cómo se siente? (adivina la emoción de cada situación)
-const SITUACIONES = [
-  ['miedo', '🌑', 'Se ha ido la luz y está todo oscuro.'], ['miedo', '⛈️', 'Hay una tormenta con muchos truenos.'],
-  ['vergüenza', '🍝', 'Se le ha caído la bandeja delante de toda la clase.'], ['vergüenza', '🎤', 'Tiene que cantar delante de todo el cole.'],
-  ['enfado', '📄', 'Su hermano le ha roto el dibujo que había hecho.'], ['enfado', '🛝', 'Le han quitado el columpio sin pedírselo.'],
-  ['alegría', '🎂', '¡Hoy es su cumpleaños y vienen todos sus amigos!'], ['alegría', '⚽', 'Ha encontrado la pelota que había perdido.'],
-  ['timidez', '🏫', 'Es su primer día en un cole nuevo y no conoce a nadie.'], ['timidez', '👋', 'Un niño nuevo le dice «hola» y no sabe qué contestar.'],
-  ['tristeza', '🚚', 'Su mejor amigo se ha ido a vivir muy lejos.'], ['tristeza', '🧸', 'Se le ha perdido su peluche favorito.'],
-  ['ilusión', '🏖️', 'Mañana se van de viaje a la playa.'], ['ilusión', '🎁', 'Esta noche vienen los Reyes Magos.'],
-  ['nervios', '📝', 'Mañana tiene un examen muy importante.'], ['nervios', '🏆', 'Va a jugar su primer partido con el equipo.'],
-  ['cariño', '🤗', 'La abuela le da un abrazo muy fuerte.'], ['cariño', '🐶', 'Su perro le espera en la puerta moviendo la cola.'],
-];
+const SITUACIONES = [["miedo", "🌑", "Se ha ido la luz y está todo oscuro."], ["miedo", "⛈️", "Hay una tormenta con muchos truenos."], ["miedo", "🦉", "Oye un ruido raro por la noche."], ["miedo", "🐕", "Un perro muy grande le ladra."], ["miedo", "🛒", "Se ha perdido en el supermercado."], ["vergüenza", "🍝", "Se le ha caído la bandeja delante de toda la clase."], ["vergüenza", "🎤", "Tiene que cantar delante de todo el cole."], ["vergüenza", "👖", "Se le ha roto el pantalón en el recreo."], ["vergüenza", "📖", "Se ha equivocado al leer en voz alta en clase."], ["vergüenza", "🚪", "Llega tarde a clase y todos le miran."], ["enfado", "📄", "Su hermano le ha roto el dibujo que había hecho."], ["enfado", "🛝", "Le han quitado el columpio sin pedírselo."], ["enfado", "🎮", "No le dejan jugar con la consola."], ["enfado", "🚶", "Le han empujado en la fila."], ["enfado", "📺", "Tiene que apagar la tele justo en lo más interesante."], ["alegría", "🎂", "¡Hoy es su cumpleaños y vienen todos sus amigos!"], ["alegría", "⚽", "Ha encontrado la pelota que había perdido."], ["alegría", "⛄", "Ha nevado y puede hacer un muñeco de nieve."], ["alegría", "🍕", "Hoy hay su comida favorita."], ["alegría", "🚲", "Ha aprendido a montar en bici sin ruedines."], ["timidez", "🏫", "Es su primer día en un cole nuevo y no conoce a nadie."], ["timidez", "👋", "Un niño nuevo le dice hola y no sabe qué contestar."], ["timidez", "🙋", "Tiene que presentarse delante de la clase."], ["timidez", "🎈", "Va a una fiesta con muchos niños que no conoce."], ["timidez", "🏠", "La vecina nueva le pregunta cómo se llama."], ["tristeza", "🚚", "Su mejor amigo se ha ido a vivir muy lejos."], ["tristeza", "🧸", "Se le ha perdido su peluche favorito."], ["tristeza", "🧩", "Se le ha roto su juguete favorito."], ["tristeza", "🪁", "Sus amigos no le han invitado a jugar."], ["tristeza", "🌧️", "Llueve y no pueden ir al parque."], ["ilusión", "🏖️", "Mañana se van de viaje a la playa."], ["ilusión", "🎁", "Esta noche vienen los Reyes Magos."], ["ilusión", "🦁", "Mañana van al zoo a ver los leones."], ["ilusión", "👶", "Va a tener un hermanito."], ["ilusión", "🎡", "Este fin de semana van a ir a la feria."], ["nervios", "📝", "Mañana tiene un examen muy importante."], ["nervios", "🏆", "Va a jugar su primer partido con el equipo."], ["nervios", "💉", "Hoy le van a poner una vacuna."], ["nervios", "🎄", "Va a actuar en la función de Navidad."], ["nervios", "🏕️", "Es la primera vez que duerme fuera de casa."], ["cariño", "🤗", "La abuela le da un abrazo muy fuerte."], ["cariño", "🐶", "Su perro le espera en la puerta moviendo la cola."], ["cariño", "😘", "Su mamá le arropa y le da un beso de buenas noches."], ["cariño", "🖍️", "Su amiga le presta sus pinturas."], ["cariño", "📚", "Su papá le lee un cuento antes de dormir."], ["amor", "💖", "Le dice a su mamá: te quiero muchísimo."], ["amor", "💌", "Ha hecho una tarjeta con corazones para su papá."], ["amor", "👨‍👩‍👧", "Toda la familia se abraza en el sofá."], ["amor", "🌹", "Le regala una flor a su abuela."], ["amor", "🐱", "Acaricia a su gatito y le dice que le quiere."], ["amistad", "🤝", "Su amigo le ayuda a levantarse cuando se cae."], ["amistad", "🍪", "Comparte su merienda con su compañero."], ["amistad", "🏰", "Hacen juntos un castillo de arena."], ["amistad", "🎈", "Invita al niño nuevo a jugar con ellos."], ["amistad", "📞", "Su mejor amiga le llama para ver si está bien."]];
+const CLAVE_EMO = {"miedo": "miedo", "vergüenza": "verguenza", "enfado": "enfado", "alegría": "alegria", "timidez": "timidez", "tristeza": "tristeza", "ilusión": "ilusion", "nervios": "nervios", "cariño": "carino", "amor": "amor", "amistad": "amistad"};
+SITUACIONES.forEach(([emo, ic, txt], i) => { VOZ['adi' + i] = ['narradora', txt + ' ¿Cómo se siente?']; });
+Object.entries(CLAVE_EMO).forEach(([emo, k]) => { VOZ['nom_' + k] = ['narradora', NOM_EMO[emo] + '.']; VOZ['si_' + k] = ['narradora', '¡Sí! Siente ' + NOM_EMO[emo].toLowerCase() + '.']; });
 const mezcla = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function empezarAdivina() {
-  const usadas = new Set(), rondas = [];
-  for (const s of mezcla(SITUACIONES.slice())) { if (rondas.length < 8 && !usadas.has(s[0])) { rondas.push(s); usadas.add(s[0]); } }
-  for (const s of mezcla(SITUACIONES.slice())) if (rondas.length < 8 && !rondas.includes(s)) rondas.push(s);
-  M = { tipo: 'adivina', rondas: mezcla(rondas), i: 0, pts: 0, fallo: false, bloq: false };
+  // elegir 8 situaciones: primero las que no han salido hace poco, y con emociones variadas
+  const vistas = new Set(G.adiVistas || []);
+  const orden = mezcla(SITUACIONES.map((s, i) => i)).sort((a, b) => vistas.has(a) - vistas.has(b));
+  const rondas = [], emos = new Set();
+  for (const i of orden) if (rondas.length < 8 && !emos.has(SITUACIONES[i][0])) { rondas.push(i); emos.add(SITUACIONES[i][0]); }
+  for (const i of orden) if (rondas.length < 8 && !rondas.includes(i)) rondas.push(i);
+  G.adiVistas = [...(G.adiVistas || []), ...rondas].slice(-32); guardar();
+  M = { tipo: 'adivina', rondas: mezcla(rondas), i: 0, pts: 0, fallo: false, bloq: false, lectura: 0 };
   J.estado = 'mini'; $('hud').classList.add('oculto'); $('mandos').classList.add('oculto');
   if (!IMG_EMO) IMG_EMO = Object.fromEntries(Object.keys(COL_EMO).map(e => [e, imgEmo(e)]));
   $('adivina').classList.remove('oculto'); document.body.classList.add('enPar');
-  rondaAdivina(); decir('mini3');
+  (async () => { await decir('mini3'); if (M && M.tipo === 'adivina') rondaAdivina(); })();
 }
 function rondaAdivina() {
-  const m = M, [emo, emoji, txt] = m.rondas[m.i];
+  const m = M, idx = m.rondas[m.i], [emo, emoji, txt] = SITUACIONES[idx];
   m.fallo = false; m.bloq = false;
   $('adiNum').textContent = (m.i + 1) + ' / ' + m.rondas.length;
   $('sitEmoji').textContent = emoji; $('sitTxt').textContent = txt;
   const otras = mezcla(Object.keys(COL_EMO).filter(e => e !== emo)).slice(0, 2);
-  $('opciones').innerHTML = mezcla([emo, ...otras]).map(e => `<button class="opcion" data-e="${e}"><img src="${IMG_EMO[e]}" alt=""><span>${NOM_EMO[e]}</span></button>`).join('');
+  m.opciones = mezcla([emo, ...otras]);
+  $('opciones').innerHTML = m.opciones.map(e => `<button class="opcion" data-e="${e}"><img src="${IMG_EMO[e]}" alt=""><span>${NOM_EMO[e]}</span></button>`).join('');
   document.querySelectorAll('#opciones .opcion').forEach(b => b.onclick = () => elegirAdivina(b, emo));
+  leerRonda();
+}
+// lee la situación y después las tres opciones; cada carita se hace grande cuando se dice su nombre
+async function leerRonda() {
+  const m = M; if (!m || m.tipo !== 'adivina') return;
+  const yo = ++m.lectura, sigue = () => M === m && m.lectura === yo && !m.bloq;
+  await decir('adi' + m.rondas[m.i]); if (!sigue()) return;
+  await espera(250);
+  for (const e of m.opciones) {
+    if (!sigue()) return;
+    const b = document.querySelector(`#opciones .opcion[data-e="${e}"]`);
+    if (b) b.classList.add('pum');
+    await decir('nom_' + CLAVE_EMO[e]);
+    if (b) b.classList.remove('pum');
+    await espera(150);
+  }
 }
 function elegirAdivina(b, emo) {
   const m = M; if (!m || m.tipo !== 'adivina' || m.bloq) return;
+  m.lectura++; document.querySelectorAll('#opciones .opcion.pum').forEach(x => x.classList.remove('pum'));
   if (b.dataset.e === emo) {
     m.bloq = true; b.classList.add('bien'); sfx('bien'); if (!m.fallo) m.pts++;
-    avisar('✨ ¡Sí! Siente ' + NOM_EMO[emo].toLowerCase(), 1300);
-    setTimeout(() => { if (M !== m) return; m.i++; if (m.i < m.rondas.length) rondaAdivina(); else terminarAdivina(m); }, 1500);
-  } else { m.fallo = true; b.classList.add('mal'); sfx('nube'); }
+    avisar('✨ ¡Sí! Siente ' + NOM_EMO[emo].toLowerCase(), 1600);
+    decir('si_' + CLAVE_EMO[emo]).then(() => espera(400)).then(() => { if (M !== m) return; m.i++; if (m.i < m.rondas.length) rondaAdivina(); else terminarAdivina(m); });
+  } else { m.fallo = true; b.classList.add('mal'); sfx('nube'); setTimeout(() => b.classList.remove('mal'), 450); }
 }
+$('bOirAdi').onclick = () => { if (M && M.tipo === 'adivina' && !M.bloq) leerRonda(); };
 function terminarAdivina(m) {
   const rec = G.rec.adivina || 0, nuevo = m.pts > rec;
   if (nuevo) { G.rec.adivina = m.pts; guardar(); }
@@ -1583,7 +1637,208 @@ function terminarAdivina(m) {
   decir('minifin');
 }
 $('bSalirAdi').onclick = () => { if (vozActual) vozActual.pause(); $('bocadillo').classList.add('oculto'); mostrarMapa(); };
-// --- 4) Respira con Sombri (mantener pulsado = coger aire, soltar = soltarlo)
+// --- 5) Busca y encuentra (emocionitos escondidos entre los juguetes)
+const JUGUETES = ['🧸', '🚂', '🎈', '📚', '🪀', '🧩', '🎨', '⚽', '🪁', '🎲', '👟', '🪴', '🎁', '🥁', '🎸', '🧺', '🛼', '📦', '🪣', '🧦', '🏀', '🚗', '🪅', '🎒', '🧃', '🦖', '🦆', '🛸'];
+const SALAS = [
+  { fondo: 'linear-gradient(#B9A8FF 0 58%, #C98A5A 58%)', deco: [['🪟', 22, 24], ['🛏️', 80, 46], ['🖼️', 52, 18], ['🧸', 8, 46]] },
+  { fondo: 'linear-gradient(#FFD8A8 0 58%, #9A6A44 58%)', deco: [['🛋️', 26, 46], ['🕰️', 60, 18], ['🪟', 86, 24], ['📺', 72, 44]] },
+  { fondo: 'linear-gradient(#8FD6FF 0 46%, #6FCF6A 46%)', deco: [['☀️', 86, 14], ['🌳', 14, 34], ['🏡', 62, 28], ['☁️', 36, 12]] },
+];
+function empezarBusca() {
+  M = { tipo: 'busca', ronda: 0, objetivo: null, hallados: 0, pistas: 0, total: 0 };
+  J.estado = 'mini'; $('hud').classList.add('oculto'); $('mandos').classList.add('oculto');
+  if (!IMG_EMO) IMG_EMO = Object.fromEntries(Object.keys(COL_EMO).map(e => [e, imgEmo(e)]));
+  $('buscaS').classList.remove('oculto'); document.body.classList.add('enPar');
+  const m = M; rondaBusca();
+  decir('mini6').then(() => { if (M === m) anunciarBusca(); });
+}
+function anunciarBusca() { const m = M; decir('busca').then(() => { if (M === m && m.objetivo) decir('nom_' + CLAVE_EMO[m.objetivo]); }); }
+function rondaBusca() {
+  const m = M, sala = SALAS[m.ronda % SALAS.length];
+  const ems = Object.keys(COL_EMO).filter(e => e !== m.objetivo);
+  m.objetivo = ems[Math.random() * ems.length | 0]; m.hallados = 0;
+  const otras = mezcla(Object.keys(COL_EMO).filter(e => e !== m.objetivo));
+  $('busImg').src = IMG_EMO[m.objetivo]; $('busNom').textContent = NOM_EMO[m.objetivo]; $('busCuenta').textContent = '0/4';
+  const COL = 6, FIL = 3, celdas = [];
+  for (let f = 0; f < FIL; f++) for (let c = 0; c < COL; c++) celdas.push([(c + 0.5) / COL * 100 + (Math.random() - 0.5) * 7, 36 + f * 22 + (Math.random() - 0.5) * 6]);
+  mezcla(celdas);
+  const juguetes = mezcla(JUGUETES.slice());
+  let h = sala.deco.map(([e, x, y]) => `<span class="deco" style="left:${x}%;top:${y}%">${e}</span>`).join('');
+  celdas.forEach(([x, y], i) => {
+    let emo = null; if (i < 4) emo = m.objetivo; else if (i < 7) emo = otras[i - 4];
+    if (emo) {
+      const asoma = i % 2 === 0, ex = asoma ? x + 4.5 : x, ey = asoma ? y - 6 : y + 1;
+      h += `<button class="emoE" data-e="${emo}" style="left:${ex}%;top:${ey}%"><img src="${IMG_EMO[emo]}" alt=""></button>`;
+    }
+    h += `<button class="obj" style="left:${x}%;top:${y}%">${juguetes[i % juguetes.length]}</button>`;
+  });
+  $('sala').style.background = sala.fondo; $('sala').innerHTML = h;
+  document.querySelectorAll('#sala .obj').forEach(b => b.onclick = () => { b.classList.toggle('quita'); sfx('salto'); });
+  document.querySelectorAll('#sala .emoE').forEach(b => b.onclick = () => tocarEmoBusca(b));
+}
+function tocarEmoBusca(b) {
+  const m = M; if (!m || m.tipo !== 'busca' || !m.objetivo || b.classList.contains('ok')) return;
+  if (b.dataset.e === m.objetivo) {
+    b.classList.remove('brilla'); b.classList.add('ok'); sfx('bien'); m.hallados++; m.total++;
+    $('busCuenta').textContent = m.hallados + '/4';
+    if (m.hallados >= 4) {
+      const fin = m.ronda >= SALAS.length - 1; m.objetivo = null;
+      avisar('🎉 ¡Los has encontrado todos!', 1800);
+      decir('todos4').then(() => espera(400)).then(() => { if (M !== m) return; if (fin) terminarBusca(m); else { m.ronda++; rondaBusca(); anunciarBusca(); } });
+    }
+  } else { b.classList.add('mal'); setTimeout(() => b.classList.remove('mal'), 450); sfx('nube'); decir('nom_' + CLAVE_EMO[b.dataset.e]); }
+}
+$('bPista').onclick = () => {
+  const m = M; if (!m || m.tipo !== 'busca' || !m.objetivo) return;
+  const quedan = [...document.querySelectorAll(`#sala .emoE[data-e="${m.objetivo}"]:not(.ok)`)]; if (!quedan.length) return;
+  const e = quedan[Math.random() * quedan.length | 0]; e.classList.add('brilla'); m.pistas++; sfx('luz');
+  const ex = parseFloat(e.style.left), ey = parseFloat(e.style.top);
+  document.querySelectorAll('#sala .obj').forEach(o => { if (Math.abs(parseFloat(o.style.left) - ex) < 6 && Math.abs(parseFloat(o.style.top) - ey) < 8) o.classList.add('quita'); });
+  setTimeout(() => e.classList.remove('brilla'), 3500);
+};
+$('bSalirBus').onclick = () => { if (vozActual) vozActual.pause(); $('bocadillo').classList.add('oculto'); mostrarMapa(); };
+function terminarBusca(m) {
+  const rec = G.rec.busca, nuevo = rec == null || m.pistas < rec;
+  if (nuevo) { G.rec.busca = m.pistas; guardar(); }
+  mostrarFinMini('🔍 ¡12 emocionitos encontrados!', m.pistas ? 'Con ' + m.pistas + (m.pistas > 1 ? ' pistas' : ' pista') + ' 💡' : '¡Sin ninguna pista! 🏆', 'busca');
+  decir('minifin');
+}
+// --- 4) La carretera de las emociones (conducir y recoger la emoción que se pide)
+const CARRIL = 210, CARY = 600;
+let INCL = 0, inclOn = false, inclPedida = false;
+function leerInclinacion(e) {
+  const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+  const v = ang === 90 ? e.beta : (ang === 270 || ang === -90) ? -e.beta : e.gamma;
+  if (v == null) return; inclOn = true; INCL = clamp(v / 20, -1, 1);
+}
+function activarInclinacion() {
+  const D = window.DeviceOrientationEvent; if (!D || !TACTIL || inclPedida) return; inclPedida = true;
+  const ok = () => addEventListener('deviceorientation', leerInclinacion);
+  if (typeof D.requestPermission === 'function') D.requestPermission().then(r => { if (r === 'granted') ok(); }).catch(() => {}); else ok();
+}
+const COLOR_COCHE = { nico: '#FFC93C', amaya: '#FF6FB5', bruno: '#FF4A3D', liam: '#FF8A1F' };
+function empezarCoche() {
+  activarInclinacion();
+  M = { tipo: 'coche', t: 0, x: 0, giro: 0, cosas: [], pts: 0, prox: 1.5, dur: 50, fin: false, choque: 0, feliz: 0, objetivo: null, cuenta: 0, dist: 0, vel: 400, dedo: null, aviso: 0 };
+  J.estado = 'mini'; J.particulas = []; temaMusica = 3;
+  $('hud').classList.remove('oculto'); $('hudNivel').textContent = '🚗 La carretera'; $('hudLuces').textContent = '0';
+  $('luzIcono').style.background = '#FFC800'; $('luzIcono').style.boxShadow = '0 0 12px 4px #FFC800';
+  if (TACTIL) { $('mandos').classList.remove('oculto'); $('bSalto').style.display = 'none'; document.body.classList.add('enAtrapa'); }
+  (async () => { await decir('mini5'); if (M && M.tipo === 'coche') nuevoObjetivo(); })();
+}
+function nuevoObjetivo() {
+  const m = M, ems = Object.keys(COL_EMO).filter(e => e !== m.objetivo);
+  m.objetivo = ems[Math.random() * ems.length | 0]; m.cuenta = 0;
+  decir('busca').then(() => { if (M === m) decir('nom_' + CLAVE_EMO[m.objetivo]); });
+}
+function actualizarCoche(dt) {
+  const m = M; J.t += dt; m.t += dt; m.choque -= dt; m.feliz -= dt; m.aviso -= dt;
+  let dir = (T.der ? 1 : 0) - (T.izq ? 1 : 0);
+  if (!dir && m.dedo != null) dir = clamp((m.dedo - (W / 2 + m.x)) / 90, -1, 1);
+  if (!dir && inclOn && Math.abs(INCL) > 0.1) dir = INCL;
+  const lento = m.choque > 0 ? 0.55 : 1;
+  m.x = clamp(m.x + dir * 620 * dt * lento, -CARRIL - 40, CARRIL + 40); m.giro = lerp(m.giro, dir, Math.min(1, dt * 8));
+  m.vel = (400 + Math.min(m.t, 50) * 5) * lento; m.dist += m.vel * dt;
+  if (!m.fin && m.objetivo) {
+    m.prox -= dt;
+    if (m.prox <= 0) {
+      const r = Math.random(), carril = (Math.random() * 3 | 0) - 1;
+      const otras = Object.keys(COL_EMO).filter(e => e !== m.objetivo);
+      const tipo = r < 0.45 ? 'bien' : r < 0.68 ? 'otra' : r < 0.86 ? 'nube' : 'estrella';
+      m.cosas.push({ tipo, x: carril * CARRIL, y: -60, emo: tipo === 'bien' ? m.objetivo : otras[Math.random() * otras.length | 0], fase: Math.random() * 6 });
+      m.prox = Math.max(0.55, 1.05 - m.t * 0.008);
+    }
+  }
+  for (const c of m.cosas) {
+    c.y += m.vel * dt;
+    if (!c.fuera && Math.abs(c.y - (CARY - 40)) < 60 && Math.abs(c.x - m.x) < 90) {
+      c.fuera = true; const sx = W / 2 + c.x;
+      if (c.tipo === 'bien') {
+        m.pts += 2; m.cuenta++; m.feliz = 0.8; sfx('bien');
+        for (let k = 0; k < 20; k++) chispa(sx, c.y, k % 2 ? COL_EMO[c.emo] : ['#FF3FB4', '#FFC800', '#2FE0FF', '#7CFF4F'][k % 4]);
+        if (m.cuenta >= 4 && !m.fin) { avisar('🎉 ¡Muy bien! ¡4 de ' + NOM_EMO[m.objetivo].toLowerCase() + '!', 1500); setTimeout(() => { if (M === m && !m.fin) nuevoObjetivo(); }, 900); m.objetivo = null; }
+      } else if (c.tipo === 'otra') {
+        sfx('nube'); m.choque = 0.5;
+        if (m.aviso <= 0 && m.objetivo) { avisar('¡Esa no! Busca: ' + NOM_EMO[m.objetivo], 1600); m.aviso = 2; }
+      } else if (c.tipo === 'nube') {
+        m.choque = 1.3; sfx('nube'); for (let k = 0; k < 10; k++) chispa(sx, c.y, '#8A88B8');
+      } else { m.pts += 1; sfx('luz'); for (let k = 0; k < 12; k++) chispa(sx, c.y, ['#FF3FB4', '#FFC800', '#2FE0FF', '#7CFF4F'][k % 4]); }
+      $('hudLuces').textContent = m.pts;
+    }
+  }
+  m.cosas = m.cosas.filter(c => !c.fuera && c.y < H + 80);
+  for (const p of J.particulas) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.v -= dt; }
+  J.particulas = J.particulas.filter(p => p.v > 0);
+  if (!m.fin && m.t >= m.dur) { m.fin = true; terminarCoche(m); }
+}
+function dibujarCocheSprite(c, x, y, giro, col, n, k = 1) {
+  c.save(); c.translate(x, y); c.rotate(giro * 0.12); c.scale(k, k);
+  c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0, 52, 92, 16, 0, 0, 7); c.fill();
+  c.fillStyle = '#2B1B5E'; for (const s of [-1, 1]) { redondoC(c, s * 78 - 14, 10, 28, 46, 9); c.fill(); }
+  c.fillStyle = col; redondoC(c, -80, -30, 160, 80, 26); c.fill();
+  c.fillStyle = 'rgba(255,255,255,.3)'; redondoC(c, -70, -24, 140, 12, 6); c.fill();
+  c.fillStyle = col; redondoC(c, -56, -92, 112, 72, 24); c.fill();
+  c.save(); redondoC(c, -44, -82, 88, 52, 16); c.clip();
+  c.fillStyle = '#BFE8FF'; c.fillRect(-44, -82, 88, 52);
+  if (n && IMG[n]) { const f = familia(n), pad = SPR_PAD[f], an = ANCLA[f], k2 = 0.105; c.drawImage(IMG[n], -(an[0] - pad[0]) * k2 * 1.25, -80 - 8, pad[2] * k2 * 1.25, pad[3] * k2 * 1.25); }
+  c.restore();
+  c.strokeStyle = 'rgba(43,27,94,.6)'; c.lineWidth = 4; redondoC(c, -44, -82, 88, 52, 16); c.stroke();
+  c.fillStyle = '#FFF6B0'; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 56, 18, 11, 0, 7); c.fill(); }
+  c.fillStyle = '#FF3B2F'; for (const s of [-1, 1]) { redondoC(c, s * 56 - 12, 30, 24, 9, 4); c.fill(); }
+  c.fillStyle = '#2B1B5E'; redondoC(c, -26, 34, 52, 14, 5); c.fill();
+  c.restore();
+}
+function imgCoche() { const k = document.createElement('canvas'); k.width = k.height = 200; dibujarCocheSprite(k.getContext('2d'), 100, 120, 0, '#FFC93C', 'nico_feliz', 0.95); return k.toDataURL(); }
+function dibujarCoche() {
+  const m = M, cx = W / 2, ancho = CARRIL * 3 + 100;
+  ctx.fillStyle = '#6FCF6A'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#5BBF57'; for (let y = -((m.dist * 0.6) % 120); y < H; y += 120) { ctx.fillRect(0, y, W, 50); }
+  // árboles y flores a los lados
+  for (let i = 0; i < 14; i++) {
+    const lado = i % 2 ? 1 : -1, y = ((i * 173 + m.dist) % (H + 200)) - 100, x = cx + lado * (ancho / 2 + 70 + (i * 37) % 120);
+    if (i % 3) { ctx.fillStyle = '#8A5A2C'; ctx.fillRect(x - 6, y, 12, 30); ctx.fillStyle = '#3FBF5A'; ctx.beginPath(); ctx.arc(x, y - 10, 34, 0, 7); ctx.fill(); ctx.fillStyle = '#5BE05A'; ctx.beginPath(); ctx.arc(x - 12, y - 18, 20, 0, 7); ctx.fill(); }
+    else { ctx.fillStyle = ['#FFD23F', '#FF7EC8', '#FFFFFF'][i % 3]; for (let p = 0; p < 5; p++) { ctx.beginPath(); ctx.arc(x + Math.cos(p * 1.256) * 8, y + Math.sin(p * 1.256) * 8, 6, 0, 7); ctx.fill(); } }
+  }
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(cx - ancho / 2 - 14, 0, ancho + 28, H);
+  ctx.fillStyle = '#5C5875'; ctx.fillRect(cx - ancho / 2, 0, ancho, H);
+  ctx.fillStyle = '#FFE27A';
+  for (const s of [-0.5, 0.5]) for (let y = -((m.dist) % 90); y < H; y += 90) ctx.fillRect(cx + s * CARRIL - 5, y, 10, 50);
+  for (const c of m.cosas) {
+    const x = cx + c.x;
+    if (c.tipo === 'nube') nubecita(x, c.y);
+    else if (c.tipo === 'estrella') estrellaLuz(x, c.y, '#FFD23F', c.fase, 1.2);
+    else { dibujarEmo(ctx, x, c.y, 36, c.emo, false, J.t + c.fase); }
+  }
+  const choca = m.choque > 0 ? Math.sin(J.t * 40) * 5 : 0;
+  const pj = G.pj || 'nico';
+  dibujarCocheSprite(ctx, cx + m.x + choca, CARY, m.giro, COLOR_COCHE[pj] || '#FFC93C', pref() + (m.feliz > 0 ? '_feliz' : '_idle0'));
+  particulas();
+  // objetivo
+  if (m.objetivo) {
+    const ox = 20, oy = 112;
+    ctx.fillStyle = 'rgba(255,253,246,.95)'; redondo(ox, oy, 350, 96, 24); ctx.fill();
+    dibujarEmo(ctx, ox + 52, oy + 52, 30, m.objetivo, false, J.t);
+    ctx.fillStyle = '#6A4FB3'; ctx.font = '700 20px Fredoka, Arial'; ctx.textAlign = 'left'; ctx.fillText('Busca:', ox + 100, oy + 36);
+    ctx.fillStyle = '#2B1B5E'; ctx.font = '700 32px Fredoka, Arial'; ctx.fillText(NOM_EMO[m.objetivo], ox + 100, oy + 72);
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = i < m.cuenta ? COL_EMO[m.objetivo] : 'rgba(43,27,94,.15)'; ctx.beginPath(); ctx.arc(ox + 290 + (i % 2) * 26, oy + 34 + (i / 2 | 0) * 28, 10, 0, 7); ctx.fill(); }
+  }
+  const q = Math.max(0, 1 - m.t / m.dur), bw = 300, bx = W - bw - 30;
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; redondo(bx, 122, bw, 16, 8); ctx.fill();
+  ctx.fillStyle = q < 0.25 ? '#FF7EC8' : '#FFC93C'; redondo(bx, 122, Math.max(16, bw * q), 16, 8); ctx.fill();
+  if (m.t < 4) { ctx.globalAlpha = Math.min(1, 4 - m.t); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = '700 30px Fredoka, Arial'; ctx.strokeStyle = 'rgba(43,27,94,.8)'; ctx.lineWidth = 6;
+    const t2 = TACTIL ? (inclOn ? 'Inclina el móvil o usa ◀ ▶' : 'Usa los botones ◀ ▶') : 'Usa las flechas ← →'; ctx.strokeText(t2, cx, 330); ctx.fillText(t2, cx, 330); ctx.globalAlpha = 1; }
+}
+cv.addEventListener('pointerdown', e => { if (M && M.tipo === 'coche' && e.pointerType !== 'mouse') M.dedo = (e.clientX - offX) / escala; });
+cv.addEventListener('pointermove', e => { if (M && M.tipo === 'coche' && e.buttons && e.pointerType !== 'mouse') M.dedo = (e.clientX - offX) / escala; });
+addEventListener('pointerup', () => { if (M && M.tipo === 'coche') M.dedo = null; });
+async function terminarCoche(m) {
+  const rec = G.rec.coche || 0, nuevo = m.pts > rec;
+  if (nuevo) { G.rec.coche = m.pts; guardar(); }
+  sfx('bien'); await espera(1000); if (M !== m) return;
+  mostrarFinMini('🚗 ¡' + m.pts + ' puntos!', nuevo && rec ? '🏆 ¡Nuevo récord!' : '🏆 Tu récord: ' + G.rec.coche + ' puntos', 'coche');
+  decir('minifin');
+}
+// --- (antiguo) Respira con Sombri (mantener pulsado = coger aire, soltar = soltarlo)
 const RESP_TOTAL = 5, RESP_SEG = 3.5;
 function empezarRespira() {
   M = { tipo: 'respira', t: 0, k: 0, lleno: false, hechas: 0, pulsa: false, fin: false, brillo: 0 };
@@ -1655,7 +1910,11 @@ addEventListener('resize', ajustar); ajustar();
 let antes = performance.now();
 function bucle(ahora) {
   const dt = Math.min(0.033, (ahora - antes) / 1000); antes = ahora;
-  if (M && M.tipo === 'respira') {
+  if (M && M.tipo === 'coche') {
+    actualizarCoche(dt);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0B0722'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dibujarCoche(); ctx.restore();
+  } else if (M && M.tipo === 'respira') {
     actualizarRespira(dt);
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0B0722'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); dibujarRespira(); ctx.restore();
@@ -1676,6 +1935,7 @@ function bucle(ahora) {
   }
   requestAnimationFrame(bucle);
 }
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 cargarDibujos().then(() => {
   $('tNico').src = urlSVG(SPR.nico_feliz); $('tSombri').src = urlSVG(SPR.sombri_feliz); $('tAzufre').src = urlSVG(SPR.azufre0);
   requestAnimationFrame(bucle);
