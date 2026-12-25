@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>window.goatcounter = { allow_frame: true }; if (window.top === window && matchMedia("(orientation: portrait) and (max-width: 600px)").matches && !location.search) location.replace("girado.html");</script>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#140E33">
 <meta name="mobile-web-app-capable" content="yes">
@@ -735,13 +736,14 @@ async function empezarNivel(i) {
 // ---------------------------------------------------------------- pantalla completa en móvil (quita la barra del navegador)
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const INSTALADO = matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches || navigator.standalone;
-const PUEDE_PC = !!document.documentElement.requestFullscreen;
+let DOC = document; try { if (parent !== window && parent.girado !== undefined) DOC = parent.document; } catch (e) {} // dentro de girado.html, la pantalla completa la pide la página de fuera
+const PUEDE_PC = !!DOC.documentElement.requestFullscreen;
 function pantallaCompleta() {
-  if (!TACTIL || !PUEDE_PC || document.fullscreenElement) return;
-  document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {});
+  if (!TACTIL || !PUEDE_PC || DOC.fullscreenElement) return;
+  DOC.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => { try { DOC.defaultView.screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} }).catch(() => {});
 }
 if (TACTIL && PUEDE_PC) $('bPantalla').classList.remove('oculto');
-$('bPantalla').onclick = () => document.fullscreenElement ? document.exitFullscreen() : pantallaCompleta();
+$('bPantalla').onclick = () => DOC.fullscreenElement ? DOC.exitFullscreen() : pantallaCompleta();
 if (IOS && !INSTALADO) $('avisoIos').classList.remove('oculto');
 $('bJugar').onclick = async () => {
   pantallaCompleta();
@@ -1707,7 +1709,8 @@ function terminarBusca(m) {
 const CARRIL = 210, CARY = 600;
 let INCL = 0, inclOn = false, inclPedida = false;
 function leerInclinacion(e) {
-  const ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+  let ang = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+  try { if (parent !== window && parent.girado) ang = 90; } catch (x) {}
   const v = ang === 90 ? e.beta : (ang === 270 || ang === -90) ? -e.beta : e.gamma;
   if (v == null) return; inclOn = true; INCL = clamp(v / 20, -1, 1);
 }
